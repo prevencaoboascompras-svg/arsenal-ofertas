@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Arsenal de Ofertas v8.92 — base v8.91 consolidada + locução direta sem títulos genéricos -->
+<!-- Arsenal de Ofertas v8.94 — base v8.93 consolidada + leitura direta do PDF de planejamento -->
 <html lang="pt-BR">
 <head>
 <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -10,7 +10,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arsenal de Ofertas | v8.92</title>
+<title>Arsenal de Ofertas | v8.94</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20width%3D%22128%22%20height%3D%22128%22%20viewBox%3D%220%200%20128%20128%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%0A%20%20%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2226%22%20fill%3D%22%23fc0000%22/%3E%0A%0A%20%20%3C%21--%20etiqueta%20amarela%20cheia%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%2818%2C22%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M8%206h29.5a7%207%200%200%201%204.95%202.05l29%2029a7%207%200%200%201%200%209.9l-24.5%2024.5a7%207%200%200%201-9.9%200l-29-29A7%207%200%200%201%206%2037.5V13a7%207%200%200%201%202-7z%22%0A%20%20%20%20%20%20%20%20%20%20fill%3D%22%23fedb01%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2223%22%20cy%3D%2223%22%20r%3D%225%22%20fill%3D%22%23ffffff%22/%3E%0A%20%20%20%20%3Ctext%20x%3D%2241%22%20y%3D%2252%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2230%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3E%24%3C/text%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3C%21--%20brilhos%20--%3E%0A%20%20%3Cg%20fill%3D%22%23fedb01%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M98%2014%20L101%2021%20L108%2024%20L101%2027%20L98%2034%20L95%2027%20L88%2024%20L95%2021%20Z%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M108%2046%20L110%2051%20L115%2053%20L110%2055%20L108%2060%20L106%2055%20L101%2053%20L106%2051%20Z%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M92%2060%20L93.5%2063.5%20L97%2065%20L93.5%2066.5%20L92%2070%20L90.5%2066.5%20L87%2065%20L90.5%2063.5%20Z%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E%0A">
 <link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap">
@@ -465,7 +465,7 @@ html.ls-standalone #liderStation{display:block;width:100%;min-height:calc(100vh 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
 </head>
 <body>
-<script>if(String(location.hash||'').toLowerCase()=='#liderstation'){document.documentElement.classList.add('ls-standalone');document.title='Líder Station | Boas Compras | v8.92';}</script>
+<script>if(String(location.hash||'').toLowerCase()=='#liderstation'){document.documentElement.classList.add('ls-standalone');document.title='Líder Station | Boas Compras | v8.94';}</script>
 <div class="wrap">
   <header class="aura-header">
     <div class="aura-header-brand">
@@ -542,10 +542,17 @@ html.ls-standalone #liderStation{display:block;width:100%;min-height:calc(100vh 
     <div class="ls-head"><div><h2>📻 Líder Station</h2><p>A rádio do Boas Compras. Líder das ofertas, líder no ar.</p></div><span class="hd-badge">Líder Station</span></div>
     <div class="ls-grid">
       <div class="ls-box">
-        <strong>Importar promoções do encarte por foto</strong>
-        <p class="ls-note">Envie uma ou várias páginas. Revise os produtos e preços, ajuste a locução e escute a prévia. Nada é gravado nas placas até você clicar em “Criar placas”.</p>
-        <div class="ls-row"><label class="btn btn-green btn-sm" id="lsFlyerPickLabel" for="lsFlyerFile">Escolher páginas do encarte</label><input id="lsFlyerFile" type="file" accept="image/jpeg,image/png,image/webp" multiple style="display:none" onchange="lsReadFlyer(this)"><button class="btn btn-sm" id="lsFlyerClearBtn" onclick="lsClearFlyer()">Limpar leitura</button></div>
-        <div class="ls-drop" id="lsOcrStatus" style="margin-top:8px">Selecione uma ou várias páginas (JPG, PNG ou WebP). As páginas serão lidas em sequência.</div>
+        <strong>Importar promoções do encarte — PDF ou imagens</strong>
+        <p class="ls-note">Envie um PDF completo ou uma ou várias imagens (também é possível misturar formatos). PDF de planejamento com tabela de texto: leitura direta, sem Gemini. Outros PDFs e imagens seguem pelo reconhecimento visual. Cada página será um bloco da rádio. Revise os produtos e preços, ajuste a locução e escute a prévia. Nada é gravado nas placas até você clicar em “Criar placas”.</p>
+        <div class="ls-row"><label class="btn btn-green btn-sm" id="lsFlyerPickLabel" for="lsFlyerFile">Escolher PDF ou imagens</label><input id="lsFlyerFile" type="file" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple style="display:none" onchange="lsReadFlyer(this)"><button class="btn btn-sm" id="lsFlyerClearBtn" onclick="lsClearFlyer()">Limpar leitura</button></div>
+        <div class="ls-drop" id="lsOcrStatus" style="margin-top:8px">Selecione PDF, JPG, PNG ou WebP. Cada página será lida em sequência.</div>
+        <div id="lsPdfReview" class="ls-box" hidden style="margin:8px 0;padding:10px;border:1px solid var(--bd)">
+          <strong>PDF de planejamento — confirmação antes de divulgar</strong>
+          <p class="ls-note">Preencha a validade no campo “Validade / condição” abaixo. Defina a condição Club nos cards (marque somente os produtos exclusivos) ou aplique uma condição única. Confirme também as apresentações e quantidades de packs sinalizadas.</p>
+          <div class="ls-row"><button type="button" class="btn btn-sm" onclick="lsPdfSetClub_(true)">Todos os itens do PDF: Club</button><button type="button" class="btn btn-sm" onclick="lsPdfSetClub_(false)">Todos os itens do PDF: sem Club</button></div>
+          <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="lsPdfApproved" style="width:auto;height:auto"> Conferi os preços, a validade e a condição Club de todas as ofertas selecionadas do PDF.</label>
+          <p id="lsPdfReviewStatus" class="ls-note" role="status"></p>
+        </div>
         <div id="lsOcrRows" class="ls-promo-list"></div>
         <div class="ls-row ls-preview-row" style="margin-top:9px"><button class="btn btn-sm" id="lsPreviewFlyerBtn" onclick="lsPreviewNext_()" disabled>▶ Ouvir prévia</button><button class="btn btn-green btn-sm" id="lsImportBtn" onclick="lsCreateFlyerPlates_()" disabled>＋ Criar placas</button><span class="ls-note">A prévia da rádio fica neste navegador. As placas só entram na lista de impressão depois de “Criar placas”.</span></div>
       </div>
@@ -1033,7 +1040,7 @@ var TEMAS_PLACA={
 // confirmado para o código na AURA; sem setor confirmado, usa Padrão.
 // O usuário pode trocar manualmente no seletor a qualquer momento.
 // ============================================================
-var AURA_ARSENAL_BUILD='v8.92-lider-station-locucao-direta';
+var AURA_ARSENAL_BUILD='v8.94-lider-station-pdf-planejamento';
 var temaAutomaticoAtual='padrao';
 
 function lsUltimaSextaDeNovembro_(ano){
@@ -5987,9 +5994,12 @@ document.addEventListener('click',function(e){
 // ============================================================
 // LÍDER STATION — leitura revisável de encartes e rádio interna
 // ============================================================
-console.info('[Líder Station] v8.92 — versão carregada');
+console.info('[Líder Station] v8.94 — versão carregada');
 var lsFlyerRows=[];
 var lsFlyerPageFiles_=new Map();
+// Somente relatórios de planejamento com tabela identificável entram no parser direto.
+// PDF digital de outro layout ou PDF de imagem mantém o fluxo visual anterior.
+var LS_PDF_SECTORS_={'ACOUGUE':'Açougue','MERCEARIA':'Mercearia e café','BEBIDAS':'Bebidas','CONGELADOS':'Frios, congelados e praticidade','FRIOS E LATICINIOS':'Frios, congelados e praticidade','LIMPEZA':'Limpeza e higiene','HIGIENE':'Limpeza e higiene','PADARIA':'Padaria','HORTIFRUTI':'Hortifruti','OUTROS':'Ofertas do Boas Compras'};
 function lsRegisterFlyerPages_(files){
   var batch=String(Date.now())+'-'+Math.random().toString(36).slice(2);
   lsFlyerPageFiles_=new Map();
@@ -5998,7 +6008,7 @@ function lsRegisterFlyerPages_(files){
   var preview=document.getElementById('lsPreviewPage');if(preview)preview.value='';
   var script=document.getElementById('lsScript');if(script)script.value='';
 }
-function lsPageMeta_(it){return {radioPageId:String(it.radioPageId||''),radioPageBatch:String(it.radioPageBatch||''),radioPageNumber:Number(it.radioPageNumber)||0,radioPageName:String(it.radioPageName||''),radioPageItem:Number(it.radioPageItem)||0};}
+function lsPageMeta_(it){var meta={radioPageId:String(it.radioPageId||''),radioPageBatch:String(it.radioPageBatch||''),radioPageNumber:Number(it.radioPageNumber)||0,radioPageName:String(it.radioPageName||''),radioPageItem:Number(it.radioPageItem)||0};if(it.radioPdfPlan){meta.radioPdfPlan=true;meta.radioPdfPackUnit=!!(it.pdfPackUnit||it.radioPdfPackUnit);meta.categoriaRadio=String(it.categoriaRadio||'');meta.radioPdfNome=String(it.radioPdfNome||it.produto||'');}return meta;}
 function lsPageLabel_(it){return it.radioPageId?'Página '+it.radioPageNumber+(it.radioPageName?' — '+it.radioPageName:''):'Sem página de origem';}
 function lsPageOrder_(a,b){
   if(!a.radioPageId||!b.radioPageId)return Number(!a.radioPageId)-Number(!b.radioPageId);
@@ -6075,7 +6085,7 @@ function lsExtractCampaign_(text){
 function lsMergeFlyerRows_(rows,file){
   var page=file&&lsFlyerPageFiles_.get(file),combined=lsFlyerRows.concat((rows||[]).map(function(row,i){return page?Object.assign({},row,page,{radioPageItem:i+1}):row;})),seen=Object.create(null);
   // A mesma oferta em páginas diferentes continua pertencendo a ambas.
-  lsFlyerRows=combined.filter(function(x){var key=JSON.stringify([x.radioPageId||'',normalizarTexto(x.produto),String(x.por||'').replace(',','.'),x.tipo||'',x.qtd||0,x.modo||'',!!x.club,x.unidade||'']);if(seen[key])return false;seen[key]=1;return true;}).sort(lsPageOrder_);
+  lsFlyerRows=combined.filter(function(x){var key=JSON.stringify([x.radioPageId||'',x.radioPdfPlan?x.pdfItem:'',normalizarTexto(x.produto),String(x.por||'').replace(',','.'),x.tipo||'',x.qtd||0,x.modo||'',!!x.club,x.unidade||'']);if(seen[key])return false;seen[key]=1;return true;}).sort(lsPageOrder_);
 }
 function lsCropOcrColumn_(image,side){var half=Math.floor(image.width/2),overlap=Math.max(8,Math.round(image.width*.012)),x=side===0?0:Math.max(0,half-overlap),w=side===0?Math.min(image.width,half+overlap):image.width-x,canvas=document.createElement('canvas');canvas.width=w;canvas.height=image.height;canvas.getContext('2d').drawImage(image,x,0,w,image.height,0,0,w,image.height);return canvas;}
 function lsFlyerProductClue_(text){return /CAFE|PRESIDENTE|MASSA|DOMELLY|CAJAMAR|BISCOITO|ROSQUIN|CARNE|OSSINHO|PALETA|PATINHO|COXAO|PORCO|BATATA|BEM BRASIL|PAO|QUEIJO|SABAO|GOTA LIMPA|SUCO|DKLOSS|D KLOSS|AGUA|FLUA|FRUKI|FRUKITO|ARROZ|FEIJAO|ACUCAR|FARINHA|OLEO|LEITE|MARGARINA|DORIANA|SEARA|MANGA|LARANJA|BROCOL|REPOLHO|OVO|MOSTARDA|AGRIAO|RUCULA|TEMPERO|SALSINHA|ESPINAFRE|MORANGA|ALFACE|CENOURA|MILHO|MACA|MAMAO|MORANGUINHO|PESSEGO|MORANGO|HORTIFRUTI|PRESUNTO|LINGUICA|FRANGO|PAPEL|PLUSH|DESINFET|AMACIANTE|BRILHA SUL|DETERGENTE|IOGURTE|CERVEJA|VINHO|REFRIGERANTE/.test(normalizarTexto(text||''));}
@@ -6259,24 +6269,134 @@ async function lsGeminiReadPage_(file){
   }
   throw new Error('Tempo limite aguardando o Gemini.'+(lastError?' Último retorno: '+lastError:postError?' Envio sem confirmação de transporte.':'')+' ID: '+requestId);
 }
+// PDF.js é carregado sob demanda, somente quando houver PDF na seleção.
+var LS_PDFJS_BASE_='https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.624/';
+var lsPdfJsPromise_=null;
+function lsEnsurePdfJs_(){
+  if(!lsPdfJsPromise_){
+    lsPdfJsPromise_=import(LS_PDFJS_BASE_+'build/pdf.min.mjs').then(function(pdfjs){
+      pdfjs.GlobalWorkerOptions.workerSrc=LS_PDFJS_BASE_+'build/pdf.worker.min.mjs';
+      return pdfjs;
+    }).catch(function(err){lsPdfJsPromise_=null;throw new Error('Não foi possível carregar o leitor PDF.js. Confira a conexão e a permissão de acesso ao CDN. '+String(err&&err.message||err));});
+  }
+  return lsPdfJsPromise_;
+}
+function lsIsPdfFile_(file){return /^application\/pdf$/i.test(file.type||'')||/\.pdf$/i.test(file.name||'');}
+function lsIsFlyerImage_(file){return /^image\/(jpeg|png|webp)$/i.test(file.type||'')||/\.(jpe?g|png|webp)$/i.test(file.name||'');}
+// Reconstitui linhas por coordenadas: a ordem interna dos objetos do PDF não é confiável.
+function lsPdfTextLines_(content){
+  var entries=(content.items||[]).filter(function(t){return typeof t.str==='string'&&t.str.trim()&&t.transform&&Number.isFinite(t.transform[4])&&Number.isFinite(t.transform[5]);}).map(function(t){return {x:t.transform[4],y:t.transform[5],text:t.str.trim()};});
+  entries.sort(function(a,b){return b.y-a.y||a.x-b.x;});
+  var lines=[];
+  entries.forEach(function(t){var line=lines[lines.length-1];if(!line||Math.abs(line.y-t.y)>2.2){line={y:t.y,parts:[]};lines.push(line);}line.parts.push(t);});
+  return lines.map(function(line){return line.parts.sort(function(a,b){return a.x-b.x;}).map(function(t){return t.text;}).join(' ').replace(/\s+/g,' ').trim();});
+}
+function lsPdfCleanName_(name){return String(name||'').replace(/\b(Borússia)\s+Borússia(?=$|[^\p{L}])/giu,'$1').replace(/\s+/g,' ').trim();}
+function lsPdfPlanParse_(pages){
+  var lines=pages.reduce(function(a,p){return a.concat(p);},[]),text=lines.join('\n'),key=normalizarTexto(text);
+  if(!/\bPLANEJAMENTO DE OFERTAS\b/.test(key))return null;
+  var declared=text.match(/Planejamento\s+de\s+ofertas\s*\|\s*(\d+)\s+produtos?/i),total=declared?Number(declared[1]):0;
+  if(!Number.isSafeInteger(total)||total<1)throw new Error('Não foi possível confirmar o total declarado de produtos do planejamento.');
+  var header=lines.some(function(l){return /^N[º°O.]?\s+Produto\s+(?:Preço\s+Unidade|Unidade\s+Preço)$/i.test(l);});
+  if(!header)throw new Error('Tabela de planejamento identificada, mas as colunas Produto, Preço e Unidade não foram reconhecidas. Confira o PDF.');
+  var unitPriceNote=/PACK\s+FARDO\s+HEINEKEN\s+PRECO POR UNIDADE NA COMPRA DA EMBALAGEM FECHADA/.test(key);
+  var cat='',sector='',expected=1,parsed=[];
+  pages.forEach(function(page,p){var out=[];page.forEach(function(line){
+    var n=normalizarTexto(line);
+    if(Object.prototype.hasOwnProperty.call(LS_PDF_SECTORS_,n)){sector=n;cat=LS_PDF_SECTORS_[n];return;}
+    if(!/^\d+\s/.test(line))return;
+    var m=line.match(/^(\d+)\s+(.+?)\s+R\s*\$\s*(\d{1,3}(?:\.\d{3})*,\d{2}|\d+,\d{2})\s+(kg|un\.?|und\.?|fd\.?|pct\.?|lt\.?|l|cx\.?|bdj\.?)$/i);
+    if(!m){var alt=line.match(/^(\d+)\s+(.+?)\s+(kg|un\.?|und\.?|fd\.?|pct\.?|lt\.?|l|cx\.?|bdj\.?)\s+R\s*\$\s*(\d{1,3}(?:\.\d{3})*,\d{2}|\d+,\d{2})$/i);if(alt)m=[alt[0],alt[1],alt[2],alt[4],alt[3]];}
+    if(!m||Number(m[1])!==expected||!cat)throw new Error('Linha '+expected+' do planejamento não pôde ser interpretada com segurança. Confira a tabela e a sequência dos itens.');
+    var unit=normalizarUnidadeBanco(m[4].replace(/\.$/,'')),name=lsPdfCleanName_(m[2]),price=m[3],isPack=unit==='UND'&&/\b(?:no pack|no fardo|na caixa|na embalagem fechada)\s*$/i.test(name),obs='',qty=0;
+    if(isPack){
+      if(!unitPriceNote||!/\bHEINEKEN\b/.test(normalizarTexto(name)))throw new Error('Condição de pack sem confirmação de preço unitário na linha '+expected+'.');
+      obs='Preço por unidade na compra da embalagem fechada. Confirme a quantidade.';
+      name=name.replace(/\s*[-–—]?\s*(?:no pack|no fardo|na caixa|na embalagem fechada)\s*$/i,'').trim();
+    }else if(unit==='FD'){obs='Preço do fardo fechado; não é preço por unidade.';}
+    var hasMeasure=/\d+(?:[.,]\d+)?\s*(?:kg|g|ml|lt|l|litros?|gramas?|quilos?|mililitros?)\b/i.test(name)||/\b\d+\s+rolos?\b/i.test(name);
+    var measurePending=unit!=='KG'&&unit!=='LT'&&!hasMeasure;
+    if(!name||!lsOfferPriceOK_({por:price}))throw new Error('Preço ou descrição inválidos na linha '+expected+'.');
+    out.push({produto:name,codigo:'',por:price,de:'',precoConfiavel:true,precoRevisar:false,precoCandidato:price,tipo:isPack?'PACK':'UNITARIA',qtd:qty,modo:isPack?'apartir':'leve',club:false,unidade:unit,validade:'',observacao:obs,origemLeitura:'PDF — texto da tabela',radioPdfPlan:true,categoriaRadio:cat,pdfSector:sector,pdfItem:expected,pdfPackUnit:isPack,pdfMeasurePending:measurePending,pdfMeasureConfirmed:false,selecionada:true});expected++;
+  });parsed.push(out);});
+  if(expected===1||(total&&expected-1!==total))throw new Error('O planejamento declara '+(total||'uma lista de')+' produtos, mas foram reconhecidos '+(expected-1)+'. Nenhuma importação parcial foi liberada.');
+  return parsed;
+}
+function lsPdfReviewReady_(){var review=document.getElementById('lsPdfApproved'),validity=document.getElementById('lsValidity');var v=normalizarTexto(validity&&validity.value);return !!(review&&review.checked&&v&&!/\b(?:A DEFINIR|PENDENTE|CONFIRMAR|INDEFINID[AO])\b/.test(v));}
+function lsPdfRowReady_(r){return !r.radioPdfPlan||(lsPdfReviewReady_()&&(!r.pdfMeasurePending||r.pdfMeasureConfirmed));}
+function lsPdfSetClub_(club){document.querySelectorAll('#lsOcrRows .ls-promo').forEach(function(c){var r=lsFlyerRows[Number(c.getAttribute('data-row'))];if(!r||!r.radioPdfPlan)return;c.querySelector('.ls-club').checked=club;var type=c.querySelector('.ls-type');if(type.value!=='PACK')type.value='UNITARIA';});var review=document.getElementById('lsPdfApproved');if(review)review.checked=false;lsScriptEdited=false;lsRadioPriceReview_();}
+function lsPdfReviewReset_(){var el=document.getElementById('lsPdfApproved');if(el)el.checked=false;var panel=document.getElementById('lsPdfReview');if(panel)panel.hidden=true;}
+async function lsExpandFlyerFiles_(files,status){
+  var pages=[];
+  for(var i=0;i<files.length;i++){
+    var file=files[i];
+    if(!lsIsPdfFile_(file)){pages.push(file);continue;}
+    var task=null,pdf=null;
+    try{
+      status.textContent='Abrindo PDF '+(i+1)+' de '+files.length+': '+file.name;
+      var pdfjs=await lsEnsurePdfJs_();
+      task=pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,cMapUrl:LS_PDFJS_BASE_+'cmaps/',cMapPacked:true,standardFontDataUrl:LS_PDFJS_BASE_+'standard_fonts/',wasmUrl:LS_PDFJS_BASE_+'wasm/',useSystemFonts:true});
+      pdf=await task.promise;
+      var textPages=[];
+      for(var t=1;t<=pdf.numPages;t++){
+        status.textContent='Extraindo texto da página '+t+' de '+pdf.numPages+' — '+file.name;
+        var textPage=await pdf.getPage(t);try{textPages.push(lsPdfTextLines_(await textPage.getTextContent()));}catch(textError){console.warn('[Líder Station PDF] Texto indisponível:',textError);textPages.push([]);}finally{textPage.cleanup();}
+      }
+      var direct=lsPdfPlanParse_(textPages);
+      if(direct){direct.forEach(function(rows,n){if(rows.length)pages.push({name:file.name+' — pág. '+(n+1),lsPdfRows:rows});});continue;}
+      for(var n=1;n<=pdf.numPages;n++){
+        status.textContent='Preparando página '+n+' de '+pdf.numPages+' — '+file.name;
+        var page=await pdf.getPage(n),canvas=document.createElement('canvas');
+        try{
+          var original=page.getViewport({scale:1});
+          if(!Number.isFinite(original.width)||!Number.isFinite(original.height)||original.width<=0||original.height<=0)throw new Error('Dimensões inválidas na página '+n+'.');
+          // Mesmo limite de resolução usado pela rotina de envio ao Gemini.
+          var viewport=page.getViewport({scale:1800/Math.max(original.width,original.height)});
+          canvas.width=Math.max(1,Math.round(viewport.width));canvas.height=Math.max(1,Math.round(viewport.height));
+          var ctx=canvas.getContext('2d',{alpha:false});
+          if(!ctx)throw new Error('Canvas indisponível.');
+          await page.render({canvas:canvas,canvasContext:ctx,viewport:viewport,background:'#ffffff'}).promise;
+          var blob=await new Promise(function(resolve,reject){canvas.toBlob(function(b){if(b)resolve(b);else reject(new Error('Não foi possível gerar a imagem da página.'));},'image/png');});
+          pages.push(new File([blob],file.name+' — pág. '+n+'.png',{type:'image/png'}));
+        }finally{canvas.width=0;canvas.height=0;page.cleanup();}
+      }
+    }catch(err){
+      var msg=err&&err.name==='PasswordException'?'PDF protegido por senha. Envie uma cópia desbloqueada.':String(err&&err.message||err);
+      throw new Error(file.name+': '+msg);
+    }finally{if(task){try{await task.destroy();}catch(e){console.warn('[Líder Station PDF] Falha ao liberar o leitor:',e);}}}
+  }
+  return pages;
+}
 async function lsReadFlyer(input){
   if(lsFlyerBusy){mostrarToast('Aguarde a conclusão da leitura atual.','warn');return;}
-  var files=Array.prototype.slice.call(input&&input.files||[]).filter(function(f){return /^image\//i.test(f.type||'')||/\.(jpe?g|png|webp)$/i.test(f.name||'');});if(!files.length)return;
+  var files=Array.prototype.slice.call(input&&input.files||[]).filter(function(f){return lsIsPdfFile_(f)||lsIsFlyerImage_(f);});if(!files.length){if(input)input.value='';return;}
   var picker=document.getElementById('lsFlyerFile'),label=document.getElementById('lsFlyerPickLabel'),clear=document.getElementById('lsFlyerClearBtn');
   var btn=document.getElementById('lsImportBtn'),preview=document.getElementById('lsPreviewFlyerBtn');
   if(btn&&btn.textContent.trim()==='Criando placas…'){mostrarToast('Aguarde a criação das placas antes de iniciar outra leitura.','warn');if(input)input.value='';return;}
   lsFlyerBusy=true;
-  lsRegisterFlyerPages_(files);
   try{
     if(input)input.disabled=true;if(picker)picker.disabled=true;if(clear)clear.disabled=true;
     if(btn)btn.disabled=true;if(preview)preview.disabled=true;
     if(label){label.setAttribute('aria-disabled','true');label.style.pointerEvents='none';label.style.opacity='.5';label.textContent='Leitura em andamento…';}
-    // Usa uma cópia dos arquivos: o OCR local pode limpar seu próprio input.
-    await lsReadFlyerBatch_({files:files,value:''},files);
+    // Só substitui a leitura atual depois de preparar todas as páginas com sucesso.
+    var status=document.getElementById('lsOcrStatus');
+    var pages;
+    try{pages=await lsExpandFlyerFiles_(files,status);if(!pages.length)throw new Error('Nenhuma página disponível para leitura.');}
+    catch(err){status.textContent='Não foi possível preparar os arquivos: '+String(err&&err.message||err)+'. '+(lsFlyerRows.length?'A leitura anterior foi preservada.':'Nenhuma nova leitura iniciada.');console.error('[Líder Station PDF]',err);return;}
+    lsRegisterFlyerPages_(pages);lsPdfReviewReset_();
+    var directPages=pages.filter(function(p){return Array.isArray(p.lsPdfRows);}),visualPages=pages.filter(function(p){return !Array.isArray(p.lsPdfRows);});
+    if(visualPages.length){await lsReadFlyerBatch_({files:visualPages,value:''},visualPages);}
+    else{lsFlyerRows=[];document.getElementById('lsOcrRows').innerHTML='';document.getElementById('lsCampaign').value='';document.getElementById('lsValidity').value='';}
+    if(directPages.length){
+      var visualStatus=visualPages.length?status.textContent:'';
+      directPages.forEach(function(page){page.lsPdfRows.forEach(function(r){var exact=buscarProdutos(r.produto,30).filter(function(p){return normalizarTexto(p.nome)===normalizarTexto(r.produto);});if(exact.length===1)r.codigo=normalizarCodigo(exact[0].cod);});lsMergeFlyerRows_(page.lsPdfRows,page);});
+      lsDrawFlyerRows_();lsSaveConfig_();var directCount=directPages.reduce(function(n,p){return n+p.lsPdfRows.length;},0);
+      status.textContent='PDF: '+directCount+' produto(s) extraídos diretamente de '+directPages.length+' página(s), sem Gemini. Confirme validade, Club, apresentações e packs antes de divulgar.'+(visualStatus?' '+visualStatus:'');
+    }
   }finally{
     lsFlyerBusy=false;
     if(input){input.disabled=false;input.value='';}if(picker){picker.disabled=false;picker.value='';}if(clear)clear.disabled=false;
-    if(label){label.removeAttribute('aria-disabled');label.style.pointerEvents='';label.style.opacity='';label.textContent='Escolher páginas do encarte';}
+    if(label){label.removeAttribute('aria-disabled');label.style.pointerEvents='';label.style.opacity='';label.textContent='Escolher PDF ou imagens';}
     if(btn)btn.disabled=!lsFlyerRows.length;if(preview)preview.disabled=!lsFlyerRows.length;
   }
 }
@@ -6327,6 +6447,7 @@ function lsGeminiOfferRow_(o){
   return {produto:name,codigo:code,de:'',por:o.precoLegivel===false?'':String(o.preco||''),precoConfiavel:false,precoRevisar:true,precoCandidato:String(o.preco||''),unidade:unit,tipo:rule.tipo,qtd:rule.qtd,modo:rule.modo,club:rule.club,validade:'',observacao:observation,fala:'',origemLeitura:'Gemini Vision'};
 }
 function lsOfferPackOK_(it){
+  if((it.pdfPackUnit||it.radioPdfPackUnit)&&((it.tipo||it.tipoPromocao)!=='PACK'||(it.packTipo!=null?it.packTipo:it.modo)!=='apartir'))return false;
   if(it.tipo!=='PACK'&&it.tipoPromocao!=='PACK')return true;
   var mode=it.packTipo!=null?it.packTipo:it.modo,q=Number(it.packQtd!=null?it.packQtd:it.qtd);
   return (mode==='leve'||mode==='apartir')&&Number.isInteger(q)&&q>=2;
@@ -6399,25 +6520,27 @@ function lsParseFlyer_(text){
 }
 function lsDrawFlyerRows_(){
   var el=document.getElementById('lsOcrRows');if(!el)return;
+  var review=document.getElementById('lsPdfReview');if(review)review.hidden=!lsFlyerRows.some(function(r){return r.radioPdfPlan;});
   if(!lsFlyerRows.length){el.innerHTML='<div class="ls-note">Nenhuma promoção reconhecida. Tente outra foto ou ajuste iluminação e foco.</div>';lsRadioPriceReview_();return;}
   el.innerHTML=lsFlyerRows.map(function(r,i){var header=i===0||lsFlyerRows[i-1].radioPageId!==r.radioPageId?'<div style="padding:9px 10px;font-weight:700;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;overflow-wrap:anywhere">'+lsEscape_(lsPageLabel_(r))+'</div>':'';return header+'<div class="ls-promo" data-row="'+i+'">'+
     '<input type="checkbox" '+(r.selecionada===false?'':'checked')+' class="ls-ok" aria-label="Incluir oferta na rádio e criar placa">'+
     '<input class="ls-prod" value="'+lsEscape_(r.produto)+'" aria-label="Produto" title="Produto lido">'+
     '<input class="ls-code" value="'+lsEscape_(r.codigo)+'" placeholder="Código/EAN" aria-label="Código/EAN">'+
     '<input class="ls-por '+(r.precoRevisar?'ls-price-review':'')+'" value="'+lsEscape_(r.por)+'" placeholder="Por R$" aria-label="Preço promocional">'+
-    '<select class="ls-type"><option value="UNITARIA" '+(r.tipo==='UNITARIA'?'selected':'')+'>Unitária</option><option value="PACK" '+(r.tipo==='PACK'?'selected':'')+'>Pack / leve</option><option value="CLUB" '+(r.tipo==='CLUB'?'selected':'')+'>Preço Club</option></select>'+
-    '<div class="ls-extra" style="grid-column:2/-1;display:grid;gap:6px"><input class="ls-qtd" type="number" min="1" value="'+(r.tipo==='PACK'?(r.qtd||''):(r.qtd||2))+'" title="Quantidade do pack"><select class="ls-modo"><option value="" '+(r.tipo==='PACK'&&!r.modo?'selected':'')+'>Confirme a condição do pack</option><option value="leve" '+(r.modo==='leve'?'selected':'')+'>Leve X por (total do pack)</option><option value="apartir" '+(r.modo==='apartir'?'selected':'')+'>A partir de X, cada unidade</option></select><select class="ls-unit"><option '+(r.unidade==='CADA'?'selected':'')+'>CADA</option><option '+(r.unidade==='KG'?'selected':'')+'>KG</option><option '+(r.unidade==='LT'?'selected':'')+'>LT</option><option '+(r.unidade==='UND'||r.unidade==='UN'?'selected':'')+'>UND</option><option '+(r.unidade==='PCT'?'selected':'')+'>PCT</option><option '+(r.unidade==='BDJ'?'selected':'')+'>BDJ</option></select><label><input type="checkbox" class="ls-club" '+(r.club||r.tipo==='CLUB'?'checked':'')+'> Exclusivo Club (inclusive packs)</label><input class="ls-validade" value="'+lsEscape_(r.validade)+'" placeholder="Validade (opcional)">'+(r.observacao?'<input class="ls-observacao" value="'+lsEscape_(r.observacao)+'" placeholder="Condição lida no encarte (confira)">':'')+(r.precoRevisar?'<div class="ls-ocr-review"><span>'+(parseDec(r.por)>0?'⚠ Preço lido pela IA. Confira o valor no encarte antes de usar.'+(r.precoCandidato&&r.precoCandidato!==r.por?' Preço promocional impresso: R$ '+lsEscape_(r.precoCandidato)+'.':''):'⚠ Preço não identificado. Confira a imagem e informe o valor.')+'</span></div>':'<div class="ls-ocr-price-ok">✓ Preço conferido por leituras concordantes.</div>')+'</div></div>';}).join('');
+    '<select class="ls-type" '+(r.pdfPackUnit?'disabled':'')+'><option value="UNITARIA" '+(r.tipo==='UNITARIA'?'selected':'')+'>Unitária</option><option value="PACK" '+(r.tipo==='PACK'?'selected':'')+'>Pack / leve</option><option value="CLUB" '+(r.tipo==='CLUB'?'selected':'')+'>Preço Club</option></select>'+
+    '<div class="ls-extra" style="grid-column:2/-1;display:grid;gap:6px"><input class="ls-qtd" type="number" min="1" value="'+(r.tipo==='PACK'?(r.qtd||''):(r.qtd||2))+'" title="Quantidade do pack"><select class="ls-modo" '+(r.pdfPackUnit?'disabled':'')+'><option value="" '+(r.tipo==='PACK'&&!r.modo?'selected':'')+'>Confirme a condição do pack</option><option value="leve" '+(r.modo==='leve'?'selected':'')+'>Leve X por (total do pack)</option><option value="apartir" '+(r.modo==='apartir'?'selected':'')+'>A partir de X, cada unidade</option></select><select class="ls-unit" '+(r.radioPdfPlan&&(r.pdfPackUnit||r.unidade==='FD')?'disabled':'')+'><option '+(r.unidade==='CADA'?'selected':'')+'>CADA</option><option '+(r.unidade==='KG'?'selected':'')+'>KG</option><option '+(r.unidade==='LT'?'selected':'')+'>LT</option><option '+(r.unidade==='UND'||r.unidade==='UN'?'selected':'')+'>UND</option><option '+(r.unidade==='PCT'?'selected':'')+'>PCT</option><option '+(r.unidade==='BDJ'?'selected':'')+'>BDJ</option><option '+(r.unidade==='FD'?'selected':'')+'>FD</option><option '+(r.unidade==='CX'?'selected':'')+'>CX</option></select><label><input type="checkbox" class="ls-club" '+(r.club||r.tipo==='CLUB'?'checked':'')+'> Exclusivo Club (inclusive packs)</label><input class="ls-validade" '+(r.radioPdfPlan?'disabled':'')+' value="'+lsEscape_(r.validade)+'" placeholder="'+(r.radioPdfPlan?'Validade geral do PDF (campo abaixo)':'Validade (opcional)')+'">'+(r.observacao?'<input class="ls-observacao" value="'+lsEscape_(r.observacao)+'" placeholder="Condição lida no encarte (confira)">':'')+(r.radioPdfPlan?'<div class="ls-note">PDF — item '+lsEscape_(r.pdfItem)+' · '+lsEscape_(r.pdfSector)+'</div>':'')+(r.pdfMeasurePending?'<label class="ls-ocr-review"><input type="checkbox" class="ls-pdf-measure" '+(r.pdfMeasureConfirmed?'checked':'')+'> Confirme a apresentação/medida (edite a descrição se necessário).</label>':'')+(r.precoRevisar?'<div class="ls-ocr-review"><span>'+(parseDec(r.por)>0?'⚠ Preço lido pela IA. Confira o valor no encarte antes de usar.'+(r.precoCandidato&&r.precoCandidato!==r.por?' Preço promocional impresso: R$ '+lsEscape_(r.precoCandidato)+'.':''):'⚠ Preço não identificado. Confira a imagem e informe o valor.')+'</span></div>':'<div class="ls-ocr-price-ok">✓ '+(r.radioPdfPlan?'Preço extraído diretamente da tabela do PDF.':'Preço conferido por leituras concordantes.')+'</div>')+'</div></div>';}).join('');
   [].slice.call(el.querySelectorAll('.ls-por')).forEach(function(input){input.addEventListener('input',function(){var card=input.closest('.ls-promo'),i=Number(card&&card.getAttribute('data-row')),row=lsFlyerRows[i];if(!row)return;var valid=parseDec(input.value)>0;row.precoRevisar=!valid;row.precoConfiavel=valid;input.classList.toggle('ls-price-review',!valid);var note=card.querySelector('.ls-ocr-review,.ls-ocr-price-ok');if(valid&&note){note.className='ls-ocr-price-ok';note.textContent='✓ Valor informado/revisado manualmente; pode entrar na prévia.';}else if(!valid&&note){note.className='ls-ocr-review';note.innerHTML=(row.recorte?'<img src=\"'+row.recorte+'\" alt=\"Recorte da oferta para conferência\">':'')+'<span>⚠ Preço sem confirmação segura. Confira o recorte e preencha o valor antes da locução.</span>';}});});
   lsRadioPriceReview_();
 }
-function lsSyncFlyerRowsFromDOM_(){var cards=[].slice.call(document.querySelectorAll('#lsOcrRows .ls-promo'));if(!cards.length)return lsFlyerRows;lsFlyerRows=cards.map(function(c){var i=parseInt(c.getAttribute('data-row'),10),base=lsFlyerRows[i]||{},por=c.querySelector('.ls-por').value.trim(),hasPrice=parseDec(por)>0,obs=c.querySelector('.ls-observacao');return Object.assign({},base,{produto:c.querySelector('.ls-prod').value.trim(),codigo:normalizarCodigo(c.querySelector('.ls-code').value),por:por,precoConfiavel:hasPrice,precoRevisar:!hasPrice,tipo:c.querySelector('.ls-type').value,de:'',qtd:parseInt(c.querySelector('.ls-qtd').value,10)||0,modo:c.querySelector('.ls-modo').value,club:c.querySelector('.ls-club').checked||c.querySelector('.ls-type').value==='CLUB',unidade:c.querySelector('.ls-unit').value,validade:c.querySelector('.ls-validade').value.trim(),observacao:obs?obs.value.trim():base.observacao||'',selecionada:c.querySelector('.ls-ok').checked,narrarDePor:false});});return lsFlyerRows;}
-function lsClearFlyer(){if(lsFlyerBusy){mostrarToast('Aguarde a conclusão da leitura atual.','warn');return;}lsFlyerRows=[];lsFlyerPageFiles_.clear();lsLastPage_=null;lsSpeakIndex=0;document.getElementById('lsOcrRows').innerHTML='';document.getElementById('lsOcrStatus').textContent='Selecione uma ou várias páginas (JPG, PNG ou WebP). As páginas serão lidas em sequência.';document.getElementById('lsImportBtn').disabled=true;document.getElementById('lsPreviewFlyerBtn').disabled=true;document.getElementById('lsCampaign').value='';lsScriptEdited=false;lsSaveConfig_();var f=document.getElementById('lsFlyerFile');if(f)f.value='';lsRadioPriceReview_();}
+function lsSyncFlyerRowsFromDOM_(){var cards=[].slice.call(document.querySelectorAll('#lsOcrRows .ls-promo'));if(!cards.length)return lsFlyerRows;lsFlyerRows=cards.map(function(c){var i=parseInt(c.getAttribute('data-row'),10),base=lsFlyerRows[i]||{},por=c.querySelector('.ls-por').value.trim(),hasPrice=parseDec(por)>0,obs=c.querySelector('.ls-observacao');return Object.assign({},base,{produto:c.querySelector('.ls-prod').value.trim(),codigo:normalizarCodigo(c.querySelector('.ls-code').value),por:por,precoConfiavel:hasPrice,precoRevisar:!hasPrice,tipo:c.querySelector('.ls-type').value,de:'',qtd:parseInt(c.querySelector('.ls-qtd').value,10)||0,modo:c.querySelector('.ls-modo').value,club:c.querySelector('.ls-club').checked||c.querySelector('.ls-type').value==='CLUB',unidade:c.querySelector('.ls-unit').value,validade:c.querySelector('.ls-validade').value.trim(),pdfMeasureConfirmed:!!(c.querySelector('.ls-pdf-measure')&&c.querySelector('.ls-pdf-measure').checked),observacao:obs?obs.value.trim():base.observacao||'',selecionada:c.querySelector('.ls-ok').checked,narrarDePor:false});});return lsFlyerRows;}
+function lsClearFlyer(){if(lsFlyerBusy){mostrarToast('Aguarde a conclusão da leitura atual.','warn');return;}lsFlyerRows=[];lsPdfReviewReset_();lsFlyerPageFiles_.clear();lsLastPage_=null;lsSpeakIndex=0;document.getElementById('lsOcrRows').innerHTML='';document.getElementById('lsOcrStatus').textContent='Selecione PDF, JPG, PNG ou WebP. Cada página será lida em sequência.';document.getElementById('lsImportBtn').disabled=true;document.getElementById('lsPreviewFlyerBtn').disabled=true;document.getElementById('lsCampaign').value='';lsScriptEdited=false;lsSaveConfig_();var f=document.getElementById('lsFlyerFile');if(f)f.value='';lsRadioPriceReview_();}
 async function lsCreateFlyerPlates_(){
   if(lsFlyerBusy){mostrarToast('Aguarde a conclusão da leitura atual.','warn');return;}
   lsSyncFlyerRowsFromDOM_();
   var cards=[].slice.call(document.querySelectorAll('#lsOcrRows .ls-promo'));
   var chosen=cards.filter(function(c){return c.querySelector('.ls-ok').checked;});
   if(!chosen.length){mostrarToast('Marque ao menos uma oferta da prévia.','warn');return;}
+  if(lsFlyerRows.some(function(r){return r.selecionada&&!lsPdfRowReady_(r);})){mostrarToast('Confirme a validade, a condição Club e as apresentações pendentes do PDF antes de criar placas.','warn');return;}
   var semPreco=chosen.filter(function(c){return !(parseDec(c.querySelector('.ls-por').value)>0);});if(semPreco.length){mostrarToast('Revise e preencha o preço promocional das ofertas marcadas antes de criar as placas.','warn');semPreco[0].querySelector('.ls-por').focus();return;}
   var packPendente=lsFlyerRows.filter(function(r){return r.selecionada&&!lsOfferPackOK_(r);});if(packPendente.length){mostrarToast('Confirme a quantidade e se o preço do pack é por unidade ou total antes de criar placas.','warn');return;}
   var semCodigo=chosen.filter(function(c){var cod=normalizarCodigo(c.querySelector('.ls-code').value);if(cod)return false;var busca=buscarProdutos(c.querySelector('.ls-prod').value,20);return !busca.some(function(p){return normalizarTexto(p.nome)===normalizarTexto(c.querySelector('.ls-prod').value);});});
@@ -6430,7 +6553,7 @@ async function lsCreateFlyerPlates_(){
     if(!produto){fail++;if(loaderTicket)window.AuraLoader.progress(i+1,chosen.length,'Criando as placas revisadas…');continue;}
     var lookup=cod?buscarPorCodigo(cod):null;if(!lookup){var exact=buscarProdutos(produto,20).filter(function(p){return normalizarTexto(p.nome)===normalizarTexto(produto);});if(exact.length){cod=normalizarCodigo(exact[0].cod);lookup=buscarPorCodigo(cod);}}
     var nomeBanco=lookup&&lookup.nome||produto,unidadeBanco=normalizarUnidadeBanco(lookup&&lookup.unidade||''),precoVenda=lookup&&lookup.preco||bancoPreco[cod]||0;
-    var registro={id:gerarIdEncarte(),versaoRegistro:7,codigo:cod,produto:nomeBanco,produtoDigitado:produto,descricaoTransform:'',produtoInfo:{codigo:cod,descricao:produto||nomeBanco,unidade:unidadeBanco,valorVenda:precoVenda},de:'',por:por,precoPromocional:por,unidade:unit,unidadePromocao:unit,unidadeBanco:unidadeBanco,unidadeMedida:unit,validade:c.querySelector('.ls-validade').value.trim(),tipoPromocao:tipo==='PACK'?'PACK':'UNITARIA',radioTipoPromocao:tipo,radioClub:c.querySelector('.ls-club').checked||tipo==='CLUB',radioNarrarDePor:false,packQtd:qtd,packTipo:modo,packUnidade:modo==='apartir'?unit:'',unirOn:false,unirLayout:'',cod2:'',produtoB:'',produtosExtra:[],descricaoFinal:'',data:new Date().toISOString(),origem:'encarte-foto'};
+    var registro={id:gerarIdEncarte(),versaoRegistro:7,codigo:cod,produto:nomeBanco,produtoDigitado:produto,descricaoTransform:'',produtoInfo:{codigo:cod,descricao:produto||nomeBanco,unidade:unidadeBanco,valorVenda:precoVenda},de:'',por:por,precoPromocional:por,unidade:unit,unidadePromocao:unit,unidadeBanco:unidadeBanco,unidadeMedida:unit,validade:c.querySelector('.ls-validade').value.trim()||(lsFlyerRows[Number(c.getAttribute('data-row'))].radioPdfPlan?document.getElementById('lsValidity').value.trim():''),tipoPromocao:tipo==='PACK'?'PACK':'UNITARIA',radioTipoPromocao:tipo,radioClub:c.querySelector('.ls-club').checked||tipo==='CLUB',radioNarrarDePor:false,packQtd:qtd,packTipo:modo,packUnidade:modo==='apartir'?unit:'',unirOn:false,unirLayout:'',cod2:'',produtoB:'',produtosExtra:[],descricaoFinal:'',data:new Date().toISOString(),origem:'encarte-foto'};
     Object.assign(registro,lsPageMeta_(lsFlyerRows[parseInt(c.getAttribute('data-row'),10)]||{}));
     try{var res=await _gasPost('upsertEncarte',{registro:registro});if(res&&res.ok){lsStorePromoMeta_(registro.id,Object.assign({radioTipoPromocao:registro.radioTipoPromocao,radioClub:registro.radioClub,radioNarrarDePor:narrarDePor},lsPageMeta_(registro)));createdRows.push(parseInt(c.getAttribute('data-row'),10));ok++;}else fail++;}catch(e){fail++;}
     if(loaderTicket)window.AuraLoader.progress(i+1,chosen.length,'Criando as placas revisadas…');
@@ -6441,7 +6564,7 @@ async function lsCreateFlyerPlates_(){
   if(fail)mostrarToast(fail+' linha(s) não foram gravadas; confira a conexão e os dados.','warn');
   if(loaderTicket){if(!ok)window.AuraLoader.fail('Nenhuma placa foi criada.');else window.AuraLoader.done(fail?'Criação parcial: '+ok+' placa(s) criada(s), '+fail+' pendente(s).':ok+' placa(s) criada(s) e disponível(is) para impressão.');}
 }
-function lsCategory_(it){var n=normalizarTexto(it.produto||'');if(/^(?:MASSAS?|MACARR[A-Z]*|MOLHOS?|BISCOITOS?|ROSQUINHAS?)\b/.test(n))return 'Mercearia e café';if(/ACEM|ACOU|COSTELA|OSSINHO|PALETA SUINA|PATINHO|COXAO|CARNE|FRANGO|BOVIN|SUIN/.test(n))return 'Açougue';if(/MANGA|LARANJA|BROCOL|REPOLHO|OVO|MOSTARDA|AGRIAO|RUCULA|TEMPERO|SALSINHA|ESPINAFRE|MORANGA|ALFACE|CENOURA|MILHO|MACA|MAMAO|MORANGUINHO|PESSEGO|MORANGO|HORTIFRUTI/.test(n))return 'Hortifruti';if(/MARGARINA|SALSICHA|BATATA|CONGEL|QUEIJO|PRESUNTO|FRIOS|PAO DE QUEIJO/.test(n))return 'Frios, congelados e praticidade';if(/DESINFET|AMACIANT|PAPEL HIG|SABAO|DETERG|LIMPEZA|HIGIENE|ALVEJANTE/.test(n))return 'Limpeza e higiene';if(/AGUA|FRUKI|FRUKITO|REFRIG|SUCO|CERVEJA|BEBIDA|ENERGET/.test(n))return 'Bebidas';if(/CAFE|MASSA|MACARR|MOLHO|BISCOITO|ARROZ|FEIJAO|ACUCAR|FARINHA|OLEO/.test(n))return 'Mercearia e café';if(/PADARIA|PAO|BOLO|CUCA/.test(n))return 'Padaria';return it.categoriaRadio||'Ofertas do Boas Compras';}
+function lsCategory_(it){if(it.radioPdfPlan&&it.categoriaRadio)return it.categoriaRadio;var n=normalizarTexto(it.produto||'');if(/^(?:MASSAS?|MACARR[A-Z]*|MOLHOS?|BISCOITOS?|ROSQUINHAS?)\b/.test(n))return 'Mercearia e café';if(/ACEM|ACOU|COSTELA|OSSINHO|PALETA SUINA|PATINHO|COXAO|CARNE|FRANGO|BOVIN|SUIN/.test(n))return 'Açougue';if(/MANGA|LARANJA|BROCOL|REPOLHO|OVO|MOSTARDA|AGRIAO|RUCULA|TEMPERO|SALSINHA|ESPINAFRE|MORANGA|ALFACE|CENOURA|MILHO|MACA|MAMAO|MORANGUINHO|PESSEGO|MORANGO|HORTIFRUTI/.test(n))return 'Hortifruti';if(/MARGARINA|SALSICHA|BATATA|CONGEL|QUEIJO|PRESUNTO|FRIOS|PAO DE QUEIJO/.test(n))return 'Frios, congelados e praticidade';if(/DESINFET|AMACIANT|PAPEL HIG|SABAO|DETERG|LIMPEZA|HIGIENE|ALVEJANTE/.test(n))return 'Limpeza e higiene';if(/AGUA|FRUKI|FRUKITO|REFRIG|SUCO|CERVEJA|BEBIDA|ENERGET/.test(n))return 'Bebidas';if(/CAFE|MASSA|MACARR|MOLHO|BISCOITO|ARROZ|FEIJAO|ACUCAR|FARINHA|OLEO/.test(n))return 'Mercearia e café';if(/PADARIA|PAO|BOLO|CUCA/.test(n))return 'Padaria';return it.categoriaRadio||'Ofertas do Boas Compras';}
 function lsMoneySpeak_(value){
   var s=String(value||'').replace(/^R\$\s*/i,'').trim().replace(/\s/g,'');
   if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');
@@ -6550,6 +6673,7 @@ function lsServicosSemEndereco_(value){
 function lsKeyProduto_(value){return normalizarTexto(String(value||'')).replace(/\s+/g,' ').trim();}
 function lsNomeParaLocucao_(it){
   var original=String(it.produto||'produto').trim(),key=lsKeyProduto_(original);
+  if(it.radioPdfPlan)return String(it.radioPdfNome||it.produtoDigitado||original).trim();
   var cod=normalizarCodigo(it.codigo||it.cod||'');
   if(it.origem==='previsualizacao-local'&&/\bOVOS? BRANCOS?\b/.test(key)&&/\b\d{1,3}\b/.test(key))return original;
   if(it.origem==='previsualizacao-local'&&cod&&bancoLeitura[cod])return bancoLeitura[cod];
@@ -6606,7 +6730,8 @@ function lsBuildScript_(it,index,suppressClub){
   if(!eggTray)nome=nome.replace(/\s+(\d+(?:[.,]\d+)?\s+(?:quilo|quilos|grama|gramas|litro|litros|mililitro|mililitros|eme éle|unidade|unidades|rolos de \d+ metros))$/i,', $1,');
   nome=nome.replace(/[,\s]+$/,'');
   var preco=lsMoneyNative_(it.precoPromocional||it.por||''),un=normalizarTexto(String(it.unidade||'cada')),de=String(it.de||'').trim();
-  var unidadeFalada=(({CADA:'cada',UN:'cada',UND:'cada',UNIDADE:'cada',UNIDADES:'cada',KG:'o quilo',KILO:'o quilo',LT:'o litro',LITRO:'o litro',ML:'eme éle',PCT:'o pacote',PACOTE:'o pacote'})[un]||'');
+  if(it.radioPdfPlan&&un==='FD')nome=nome.replace(/\s*[-–—]\s*fardo/i,', fardo').replace(/(fardo\s+com),\s*(\d+)/i,'$1 $2');
+  var unidadeFalada=(({CADA:'cada',UN:'cada',UND:'cada',UNIDADE:'cada',UNIDADES:'cada',KG:'o quilo',KILO:'o quilo',LT:'o litro',LITRO:'o litro',ML:'eme éle',PCT:'o pacote',PACOTE:'o pacote',FD:'o fardo',FARDO:'o fardo',CX:'a caixa'})[un]||'');
   var narrarDePor=!!(it.radioNarrarDePor||it.narrarDePor),isPack=it.tipoPromocao==='PACK'||it.tipo==='PACK';
   var q=Number(it.packQtd||it.qtd||2),modo=it.packTipo||it.modo||'leve';
   // Este produto específico foi confirmado pela loja como bandeja, e não pack de vinte ovos avulsos.
@@ -6619,7 +6744,7 @@ function lsBuildScript_(it,index,suppressClub){
   var antes=de&&narrarDePor&&lsOfferPriceOK_({por:de})?'De '+lsMoneyNative_(de)+', agora ':'';
   if(isPack){
     // Preserva preço total do leve e preço unitário na quantidade mínima.
-    oferta=antes+(modo==='apartir'?(variant%2?'Na compra de '+q+' unidades, cada uma sai por ':'Levando '+q+' unidades, cada uma sai por ')+preco:'Leve '+q+' unidades por '+preco+' no total');
+    oferta=antes+(modo==='apartir'?(it.radioPdfPackUnit?'Na compra da embalagem fechada com '+q+' unidades, cada uma sai por ':(variant%2?'Na compra de '+q+' unidades, cada uma sai por ':'Levando '+q+' unidades, cada uma sai por '))+preco:'Leve '+q+' unidades por '+preco+' no total');
   }else if(antes){oferta=antes+'por '+preco+suffix;}
   else if(variant===0){oferta=preco+suffix;}
   else if(variant===1){oferta='só '+preco+suffix;}
@@ -6671,15 +6796,16 @@ function lsOfferPriceOK_(it){
   var n=Number(s.indexOf(',')>=0?s.replace(/\./g,'').replace(',','.'):s);
   return Number.isFinite(n)&&n>0;
 }
-function lsInvalidSelectedOffers_(){return lsSelectedOffers_(true).filter(function(it){return !lsOfferPriceOK_(it)||!lsOfferPackOK_(it);});}
+function lsInvalidSelectedOffers_(){return lsSelectedOffers_(true).filter(function(it){return !lsOfferPriceOK_(it)||!lsOfferPackOK_(it)||it.radioPdfPending;});}
 function lsRadioPriceReview_(invalid){
   invalid=invalid||lsInvalidSelectedOffers_();
   var el=document.getElementById('lsPricePending');
-  if(el){el.hidden=!invalid.length;el.textContent=invalid.length?'⚠ '+invalid.length+' oferta(s) selecionada(s) com preço ou condição de pack pendente: '+invalid.map(function(it){return it.produtoDigitado||it.produto||'Produto sem nome';}).join('; ')+'. Corrija o preço ou a quantidade e modalidade do pack na lista de ofertas. A rádio anuncia os demais produtos e inclui os corrigidos na próxima chamada.':'';}
+  if(el){el.hidden=!invalid.length;el.textContent=invalid.length?'⚠ '+invalid.length+' oferta(s) selecionada(s) com preço, pack ou confirmação do PDF pendente: '+invalid.map(function(it){return it.produtoDigitado||it.produto||'Produto sem nome';}).join('; ')+'. Corrija as pendências na lista de ofertas. A rádio anuncia apenas os demais produtos liberados.':'';}
+  var pdfStatus=document.getElementById('lsPdfReviewStatus');if(pdfStatus){var pdfRows=lsFlyerRows.filter(function(r){return r.radioPdfPlan&&r.selecionada;});pdfStatus.textContent=pdfRows.length?(lsPdfReviewReady_()?'Validade e Club confirmados. ':'Validade e Club aguardam confirmação. ')+pdfRows.filter(function(r){return !lsPdfRowReady_(r)||!lsOfferPackOK_(r)||!lsOfferPriceOK_(r);}).length+' de '+pdfRows.length+' itens selecionados ainda pendentes.':'';}
   lsRefreshPreviewPages_();
   return invalid;
 }
-function lsRadioPendingSuffix_(invalid){return invalid.length?' '+invalid.length+' oferta(s) com preço ou pack pendente não anunciada(s); confira o aviso abaixo.':'';}
+function lsRadioPendingSuffix_(invalid){return invalid.length?' '+invalid.length+' oferta(s) com preço, pack ou revisão do PDF pendente não anunciada(s); confira o aviso abaixo.':'';}
 
 // Chamadas institucionais: sem preço, desconto, estoque ou horário presumido.
 // A sequência acompanha a chamada concluída (lsSpeakIndex); a prévia não consome a rotação.
@@ -6963,15 +7089,15 @@ function lsMergeMeta_(it){var meta=lsPromoMeta_()[String(it.id)]||{};return Obje
 function lsRenderQueue(){var el=document.getElementById('lsQueue');if(!el)return;var list=encartesCache||[];if(!list.length){el.innerHTML='<div class="ls-note">Ainda não há placas salvas. Revise a prévia do encarte e clique em Criar placas para disponibilizá-las para impressão.</div>';return;}el.innerHTML=list.map(function(raw,i){var it=lsMergeMeta_(raw),price=it.precoPromocional||it.por||'';return '<label class="ls-promo" style="grid-template-columns:24px minmax(120px,2fr) minmax(80px,1fr) minmax(80px,1fr)"><input type="checkbox" class="ls-queue-check" value="'+lsEscape_(it.id)+'" checked><span>'+lsEscape_(it.produto||'Produto')+'</span><span>R$ '+lsEscape_(price)+'</span><span>'+lsEscape_(lsPageLabel_(it))+'</span></label>';}).join('');lsRefreshPreviewPages_();}
 function lsSelectedOffers_(includeMissing){
   if(document.querySelector('#lsOcrRows .ls-promo')){
-    var drafts=lsSyncFlyerRowsFromDOM_().filter(function(r){return r.selecionada&&r.produto&&(includeMissing||(lsOfferPriceOK_(r)&&lsOfferPackOK_(r)));});
-    return drafts.map(function(r,i){return Object.assign(lsPageMeta_(r),{id:'ls-flyer-preview-'+i,codigo:r.codigo,produto:r.produto,produtoDigitado:r.produto,por:r.por,precoPromocional:r.por,de:'',unidade:r.unidade,tipoPromocao:r.tipo==='PACK'?'PACK':'UNITARIA',radioTipoPromocao:r.tipo,radioClub:r.club,radioNarrarDePor:false,packQtd:r.qtd,packTipo:r.modo,validade:r.validade,origem:'previsualizacao-local'});});
+    var drafts=lsSyncFlyerRowsFromDOM_().filter(function(r){return r.selecionada&&r.produto&&(includeMissing||(lsOfferPriceOK_(r)&&lsOfferPackOK_(r)&&lsPdfRowReady_(r)));});
+    return drafts.map(function(r,i){return Object.assign(lsPageMeta_(r),{radioPdfPending:!lsPdfRowReady_(r)||!lsOfferPackOK_(r),id:'ls-flyer-preview-'+i,codigo:r.codigo,produto:r.produto,produtoDigitado:r.produto,por:r.por,precoPromocional:r.por,de:'',unidade:r.unidade,tipoPromocao:r.tipo==='PACK'?'PACK':'UNITARIA',radioTipoPromocao:r.tipo,radioClub:r.club,radioNarrarDePor:false,packQtd:r.qtd,packTipo:r.modo,validade:r.validade,origem:'previsualizacao-local'});});
   }
   var ids=[].slice.call(document.querySelectorAll('.ls-queue-check:checked')).map(function(x){return x.value;});
   return (encartesCache||[]).filter(function(it){return ids.indexOf(String(it.id))>=0;}).map(lsMergeMeta_).filter(function(it){return includeMissing||(lsOfferPriceOK_(it)&&lsOfferPackOK_(it));});
 }
 // Atualiza o aviso sem interromper a locução nem alterar as seleções do operador.
 ['input','change'].forEach(function(eventName){document.addEventListener(eventName,function(e){
-  var target=e.target;if(target&&target.closest&&target.closest('#lsOcrRows .ls-promo, #lsQueue .ls-promo'))lsRadioPriceReview_();
+  var target=e.target;if(!target)return;var direct=lsFlyerRows.some(function(r){return r.radioPdfPlan;});if(direct&&target.id==='lsValidity'){document.getElementById('lsPdfApproved').checked=false;lsScriptEdited=false;lsRadioPriceReview_();return;}if(direct&&target.id==='lsPdfApproved'){lsScriptEdited=false;lsRadioPriceReview_();return;}if(target.closest&&target.closest('#lsOcrRows .ls-promo, #lsQueue .ls-promo')){if(direct){lsScriptEdited=false;if(target.matches('.ls-por,.ls-club,.ls-type,.ls-unit,.ls-prod,.ls-ok'))document.getElementById('lsPdfApproved').checked=false;if(target.matches('.ls-prod')){var confirmMeasure=target.closest('.ls-promo').querySelector('.ls-pdf-measure');if(confirmMeasure)confirmMeasure.checked=false;}}lsRadioPriceReview_();}
 });});
 function lsEaseSine_(t){return (1-Math.cos(Math.PI*Math.max(0,Math.min(1,t))))/2;}
 function lsMusicLevel_(){var n=Number(document.getElementById('lsMusicVolume').value);return Number.isFinite(n)?Math.max(0,Math.min(100,n)):70;}
@@ -7070,9 +7196,9 @@ function lsSpeechChunks_(text,voice,greetingSet){
 async function lsSpeakUtterance_(text,isGreeting){
   if(!window.speechSynthesis)return false;
   var currentJob=lsAudioJobToken,voice=lsSelectedVoice_();
-  if(!voice){console.warn('[Líder Station v8.92] Nenhuma voz pt-BR disponível.');return false;}
+  if(!voice){console.warn('[Líder Station v8.94] Nenhuma voz pt-BR disponível.');return false;}
   var greetingSet=lsGreetingSpeechSet_(voice),chunks=lsSpeechChunks_(text,voice,greetingSet);
-  console.info('[Líder Station v8.92] Voz fixada para a chamada:',voice.name,'·',chunks.length,'trechos');
+  console.info('[Líder Station v8.94] Voz fixada para a chamada:',voice.name,'·',chunks.length,'trechos');
   for(var i=0;i<chunks.length;i++){
     if(currentJob!==lsAudioJobToken)return false;
     var chunk=chunks[i],isPhone=/\bwhatsapp\b/i.test(chunk);
@@ -7181,7 +7307,7 @@ async function lsPreviewNext_(recordSession){
   if(!window.speechSynthesis){status.textContent='Abra a Líder Station no Microsoft Edge para ouvir a prévia com a voz padrão.';return;}
   if(!blocks.length){
     var rows=lsSyncFlyerRowsFromDOM_().filter(function(r){return r.selecionada&&r.produto;}),typed=(input.value||'').trim();
-    if(invalid.length){document.getElementById('lsNow').textContent='Prévia aguardando preços revisados.';status.textContent='Nenhum preço foi confirmado. Preencha os valores destacados para ouvir as ofertas.';return;}
+    if(invalid.length){document.getElementById('lsNow').textContent='Prévia aguardando preços revisados.';status.textContent='Nenhuma oferta está liberada. Confira os valores, packs e as confirmações do PDF para ouvir as ofertas.';return;}
     if(recordSession&&!(custom&&typed)){status.textContent='Selecione ofertas com preço válido ou edite o texto antes de gravar.';return false;}
     script=custom&&typed?typed:'Líder Station! A rádio do Boas Compras! '+lsTimePhrase_()+' Teste de locução. Selecione uma oferta e informe o preço promocional para ouvir a chamada completa. Líder das ofertas! Líder no ar!';
     document.getElementById('lsNow').textContent='Prévia de teste da voz.';
@@ -7428,7 +7554,7 @@ function lsClearAdvance_(){clearTimeout(lsAdvanceTimer_);lsAdvanceTimer_=0;}
 function lsResetTracking_(){lsEnteringOffer_=false;lsMusicFadePending_=false;lsClearAdvance_();clearInterval(lsTrackWatch_);clearTimeout(lsStartTimeout_);lsTrackWatch_=lsStartTimeout_=0;lsTrack_=lsEndedTrack_=lsOfferRetryEnded_=null;}
 function lsPauseForVoice_(){clearInterval(lsVolumeTimer);try{lsPlayer.setVolume(0);}catch(e){}try{lsPlayer.pauseVideo();}catch(e){console.warn('[Líder Station Rádio] Pausa:',e);}}
 function lsResumeCurrent_(){if(!lsRadioActive)return;try{lsPlayer.setVolume(0);lsPrepareMusicReturn_();lsPlayer.playVideo();}catch(e){lsRadioFailure_('Não foi possível retomar a playlist: '+e.message);}}
-function lsRadioFailure_(message){lsStopRadio();document.getElementById('lsRadioStatus').textContent=message;console.warn('[Líder Station Rádio v8.92]',message);}
+function lsRadioFailure_(message){lsStopRadio();document.getElementById('lsRadioStatus').textContent=message;console.warn('[Líder Station Rádio v8.94]',message);}
 function lsStartupDeadline_(message,ms){clearTimeout(lsStartTimeout_);lsStartTimeout_=setTimeout(function(){if(lsStartRequested_||lsRadioPhase_==='arming')lsRadioFailure_(message);},ms);}
 function lsOpeningFromPlayer_(){
   if(!lsRadioActive||lsRadioPhase_!=='arming')return;
@@ -7457,7 +7583,7 @@ function lsAdvanceEnded_(ended){
 function lsTransition_(reason,ended){
   if(!lsRadioActive||lsRadioPhase_!=='music')return;
   lsCallCount++;
-  console.info('[Líder Station Rádio v8.92] Transição:',reason,'·',lsCallCount,'música(s)');
+  console.info('[Líder Station Rádio v8.94] Transição:',reason,'·',lsCallCount,'música(s)');
   lsClearAdvance_();lsRadioPhase_='offer';lsPendingAnnouncement=true;lsPauseForVoice_();lsRunAutomaticOffer_(reason,ended).catch(function(e){if(lsRadioActive)lsHoldOffer_(ended,'Falha na chamada: '+e.message);});
 }
 function lsObservePlaying_(){
@@ -7520,7 +7646,7 @@ function lsHoldOffer_(ended,message){
 async function lsRunAutomaticOffer_(reason,ended){
   if(!lsRadioActive||lsRadioPhase_!=='offer'||lsRadioSpeaking)return;
   if(lsFlyerBusy){lsHoldOffer_(ended,'Leitura de encarte ainda em andamento.');return;}
-  var invalid=lsRadioPriceReview_();if(invalid.length)console.warn('[Líder Station Rádio v8.92] Preços pendentes — fora desta chamada:',invalid.map(function(it){return it.produtoDigitado||it.produto;}));
+  var invalid=lsRadioPriceReview_();if(invalid.length)console.warn('[Líder Station Rádio v8.94] Preços pendentes — fora desta chamada:',invalid.map(function(it){return it.produtoDigitado||it.produto;}));
   var blocks=lsBlocks_(false),pos=lsNextPagePos_(blocks),block=blocks[pos],parts=block?lsBuildBlock_(block,pos===blocks.length-1):null,token=++lsAudioJobToken;
   var input=document.getElementById('lsScript');
   function build(){return parts?lsFullScript_(parts):'Líder Station! A rádio do Boas Compras! '+lsTimePhrase_()+' Líder das ofertas! Líder no ar!';}
@@ -7528,14 +7654,14 @@ async function lsRunAutomaticOffer_(reason,ended){
   var total=block?block.items.length:0;
   document.getElementById('lsNow').textContent=block?'No ar — '+block.label+' · página '+(pos+1)+'/'+blocks.length+' ('+total+' ofertas).':'No ar — identificação da rádio e hora certa.';
   document.getElementById('lsRadioStatus').textContent=(reason==='manual'?'Chamada manual.':reason==='troca de faixa'?'Troca de música detectada.':'A música terminou.')+' Preparando '+(block?block.label+' — '+total+' ofertas':'identificação')+' e hora certa.'+lsRadioPendingSuffix_(invalid);
-  console.info('[Líder Station Rádio v8.92] Início da chamada integral:',total,'ofertas ·',reason);
+  console.info('[Líder Station Rádio v8.94] Início da chamada integral:',total,'ofertas ·',reason);
   var ok=await lsVoiceWithBed_(token,build,false);
   if(token!==lsAudioJobToken||!lsRadioActive)return;
   if(!ok){lsHoldOffer_(ended,'A locução não foi concluída.');return;}
   if(block){lsCommitPage_(block);lsCommitCalls_(parts);lsCommitGreeting_(parts.greeting);}
   lsRadioSpeaking=false;lsPendingAnnouncement=false;lsRadioPhase_='music';lsOfferRetryEnded_=null;
   document.getElementById('lsRadioStatus').textContent='Chamada concluída: '+(block?block.label+' — ':'')+total+' oferta(s). Voltando à playlist. '+(blocks.length?'Próxima página: '+blocks[lsNextPagePos_(blocks)].label+'.':'')+lsRadioPendingSuffix_(invalid);
-  console.info('[Líder Station Rádio v8.92] Chamada concluída:',total,'ofertas.');
+  console.info('[Líder Station Rádio v8.94] Chamada concluída:',total,'ofertas.');
   if(ended)lsAdvanceEnded_(ended);
   else{lsTrack_=lsReadTrack_()||lsTrack_;lsEndedTrack_=null;lsResumeCurrent_();}
 }
