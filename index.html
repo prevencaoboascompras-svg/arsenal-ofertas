@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Arsenal de Ofertas v9.01 — base v9.00 + gravação automática da placa individual ao imprimir ou baixar PNG -->
+<!-- Arsenal de Ofertas v9.02 — base v9.01 + transferência robusta de ofertas e abertura recuperável da guia de placas -->
 <html lang="pt-BR">
 <head>
 <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -10,7 +10,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arsenal de Ofertas | v9.01</title>
+<title>Arsenal de Ofertas | v9.02</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20width%3D%22128%22%20height%3D%22128%22%20viewBox%3D%220%200%20128%20128%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%0A%20%20%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2226%22%20fill%3D%22%23fc0000%22/%3E%0A%0A%20%20%3C%21--%20etiqueta%20amarela%20cheia%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%2818%2C22%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M8%206h29.5a7%207%200%200%201%204.95%202.05l29%2029a7%207%200%200%201%200%209.9l-24.5%2024.5a7%207%200%200%201-9.9%200l-29-29A7%207%200%200%201%206%2037.5V13a7%207%200%200%201%202-7z%22%0A%20%20%20%20%20%20%20%20%20%20fill%3D%22%23fedb01%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2223%22%20cy%3D%2223%22%20r%3D%225%22%20fill%3D%22%23ffffff%22/%3E%0A%20%20%20%20%3Ctext%20x%3D%2241%22%20y%3D%2252%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2230%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3E%24%3C/text%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3C%21--%20brilhos%20--%3E%0A%20%20%3Cg%20fill%3D%22%23fedb01%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M98%2014%20L101%2021%20L108%2024%20L101%2027%20L98%2034%20L95%2027%20L88%2024%20L95%2021%20Z%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M108%2046%20L110%2051%20L115%2053%20L110%2055%20L108%2060%20L106%2055%20L101%2053%20L106%2051%20Z%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M92%2060%20L93.5%2063.5%20L97%2065%20L93.5%2066.5%20L92%2070%20L90.5%2066.5%20L87%2065%20L90.5%2063.5%20Z%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E%0A">
 <link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap">
@@ -464,11 +464,11 @@ html.ls-standalone #liderStation{display:block;width:100%;min-height:calc(100vh 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
 <style>
-html.ls-plate-batch .wrap{position:absolute!important;left:0!important;top:0;width:1200px;height:0!important;overflow:hidden!important;pointer-events:none;visibility:hidden}html.ls-plate-batch body{background:var(--bg3);padding:16px}#lsPlateBatchView{max-width:1250px;margin:0 auto;color:var(--tx);font-size:13px}#lsPlateBatchView h1{font-size:22px;margin:0 0 5px}#lsPlateBatchView p{color:var(--tx2);margin:0}.lsplate-head{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:16px}.lsplate-toolbar{position:sticky;top:0;z-index:100;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:12px}.lsplate-toolbar strong,#lsPlateProgress{flex-basis:100%}.lsplate-toolbar label,.lsplate-grid label,.lsplate-pack label{display:block;font-size:11px;color:var(--tx2);margin-bottom:4px}.lsplate-toolbar input,.lsplate-grid input:not([type=checkbox]),.lsplate-pack input,.lsplate-pack select{width:100%;border:1px solid var(--bds);border-radius:7px;background:var(--bg2);color:var(--tx);padding:9px;font:inherit}.lsplate-card{border:1px solid var(--bd);background:var(--bg);border-radius:10px;padding:13px;margin-bottom:9px}.lsplate-original{display:flex;align-items:center;gap:10px;color:var(--tx2);margin-bottom:9px;overflow-wrap:anywhere}.lsplate-original label{white-space:nowrap}.lsplate-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(100px,1fr) minmax(120px,1fr);gap:12px;align-items:start}.lsplate-search{position:relative}.lsplate-note{font-size:12px;margin-top:7px;font-weight:700}.lsplate-pack{display:flex;gap:10px;align-items:end;margin-top:8px}.lsplate-pack input{max-width:110px}.lsplate-condition{font-size:12px}.lsplate-card small{display:block;color:var(--tx2);margin-top:5px}#lsPlateBatchView [hidden]{display:none!important}@media(max-width:620px){.lsplate-grid{grid-template-columns:1fr 1fr}.lsplate-search{grid-column:1/-1}.lsplate-head{align-items:start;flex-direction:column}}
+html.ls-plate-batch .wrap{position:absolute!important;left:0!important;top:0;width:1200px;height:0!important;overflow:hidden!important;pointer-events:none;visibility:hidden}html.ls-plate-batch body{background:var(--bg3);padding:16px}#lsPlateBatchView{max-width:1250px;margin:0 auto;color:var(--tx);font-size:13px}#lsPlateBatchView h1{font-size:22px;margin:0 0 5px}#lsPlateBatchView p{color:var(--tx2);margin:0}.lsplate-head{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:16px}.lsplate-toolbar{position:sticky;top:0;z-index:100;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:12px}.lsplate-toolbar strong,#lsPlateProgress{flex-basis:100%}.lsplate-toolbar label,.lsplate-grid label,.lsplate-pack label{display:block;font-size:11px;color:var(--tx2);margin-bottom:4px}.lsplate-toolbar input,.lsplate-grid input:not([type=checkbox]),.lsplate-pack input,.lsplate-pack select{width:100%;border:1px solid var(--bds);border-radius:7px;background:var(--bg2);color:var(--tx);padding:9px;font:inherit}.lsplate-card{border:1px solid var(--bd);background:var(--bg);border-radius:10px;padding:13px;margin-bottom:9px}.lsplate-original{display:flex;align-items:center;gap:10px;color:var(--tx2);margin-bottom:9px;overflow-wrap:anywhere}.lsplate-original label{white-space:nowrap}.lsplate-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(100px,1fr) minmax(120px,1fr);gap:12px;align-items:start}.lsplate-search{position:relative}.lsplate-note{font-size:12px;margin-top:7px;font-weight:700}.lsplate-pack{display:flex;gap:10px;align-items:end;margin-top:8px}.lsplate-pack input{max-width:110px}.lsplate-condition{font-size:12px}.lsplate-card small{display:block;color:var(--tx2);margin-top:5px}#lsPlateBatchView [hidden],#lsPlateLaunchStatus[hidden],#lsPlateLaunchStatus [hidden]{display:none!important}@media(max-width:620px){.lsplate-grid{grid-template-columns:1fr 1fr}.lsplate-search{grid-column:1/-1}.lsplate-head{align-items:start;flex-direction:column}}
 </style>
 </head>
 <body>
-<script>if(String(location.hash||'').toLowerCase()=='#liderstation'){document.documentElement.classList.add('ls-standalone');document.title='Líder Station | Boas Compras | v9.01';}if(new URLSearchParams(location.search).has('lsPlacas'))document.documentElement.classList.add('ls-plate-batch');</script>
+<script>if(String(location.hash||'').toLowerCase()=='#liderstation'){document.documentElement.classList.add('ls-standalone');document.title='Líder Station | Boas Compras | v9.02';}if(new URLSearchParams(location.search).has('lsPlacas'))document.documentElement.classList.add('ls-plate-batch');</script>
 <div class="wrap">
   <header class="aura-header">
     <div class="aura-header-brand">
@@ -559,7 +559,7 @@ html.ls-plate-batch .wrap{position:absolute!important;left:0!important;top:0;wid
           <div class="ls-row"><button type="button" class="btn btn-green btn-sm" id="lsPdfPreviewTop" onclick="lsPreviewNext_()" disabled>▶ Ouvir prévia (rádio parada)</button><button type="button" class="btn btn-sm" id="lsPdfSpeakTop" onclick="lsSpeakNext(true)" disabled>▶ Chamar ofertas agora</button><span class="ls-note">A rádio ativa usará as ofertas liberadas no próximo intervalo musical, sem reiniciar.</span></div>
         </div>
         <div id="lsOcrRows" class="ls-promo-list"></div>
-        <div class="ls-row ls-preview-row" style="margin-top:9px"><button class="btn btn-sm" id="lsPreviewFlyerBtn" onclick="lsPreviewNext_()" disabled>▶ Ouvir prévia</button><button class="btn btn-green btn-sm" id="lsImportBtn" onclick="lsCreateFlyerPlates_()" disabled>＋ Criar placas</button><span class="ls-note">Criar placas abre uma nova guia com as ofertas marcadas, para vincular e imprimir sem alterar a rádio.</span></div>
+        <div class="ls-row ls-preview-row" style="margin-top:9px"><button class="btn btn-sm" id="lsPreviewFlyerBtn" onclick="lsPreviewNext_()" disabled>▶ Ouvir prévia</button><button type="button" class="btn btn-green btn-sm" id="lsImportBtn" onclick="lsCreateFlyerPlates_()" disabled>＋ Criar placas</button><span class="ls-note">Criar placas abre uma nova guia com as ofertas marcadas, para vincular e imprimir sem alterar a rádio.</span></div><div id="lsPlateLaunchStatus" role="status" aria-live="polite" hidden style="margin-top:8px;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg2);overflow-wrap:anywhere"><div id="lsPlateLaunchText"></div><a id="lsPlateLaunchLink" class="btn btn-sm" style="margin-top:8px" target="_blank" rel="opener" hidden>Abrir guia de vinculação</a></div>
       </div>
       <div class="ls-box">
         <strong>Líder Station no ar</strong>
@@ -1045,7 +1045,7 @@ var TEMAS_PLACA={
 // confirmado para o código na AURA; sem setor confirmado, usa Padrão.
 // O usuário pode trocar manualmente no seletor a qualquer momento.
 // ============================================================
-var AURA_ARSENAL_BUILD='v9.01-arsenal-impressao-salva-promocao';
+var AURA_ARSENAL_BUILD='v9.02-arsenal-abertura-lote-placas';
 var temaAutomaticoAtual='padrao';
 
 function lsUltimaSextaDeNovembro_(ano){
@@ -6025,7 +6025,7 @@ document.addEventListener('click',function(e){
 // ============================================================
 // LÍDER STATION — leitura revisável de encartes e rádio interna
 // ============================================================
-console.info('[Líder Station] v9.01 — versão carregada');
+console.info('[Líder Station] v9.02 — versão carregada');
 var lsFlyerRows=[];
 var lsFlyerPageFiles_=new Map();
 // Somente relatórios de planejamento com tabela identificável entram no parser direto.
@@ -6424,7 +6424,7 @@ async function lsReadFlyer(input){
     var pages;
     try{pages=await lsExpandFlyerFiles_(files,status);if(!pages.length)throw new Error('Nenhuma página disponível para leitura.');}
     catch(err){status.textContent='Não foi possível preparar os arquivos: '+String(err&&err.message||err)+'. '+(lsFlyerRows.length?'A leitura anterior foi preservada.':'Nenhuma nova leitura iniciada.');console.error('[Líder Station PDF]',err);return;}
-    lsRegisterFlyerPages_(pages);lsPdfReviewReset_();
+    lsPlateLaunchStatus_('');lsRegisterFlyerPages_(pages);lsPdfReviewReset_();
     var directPages=pages.filter(function(p){return Array.isArray(p.lsPdfRows);}),visualPages=pages.filter(function(p){return !Array.isArray(p.lsPdfRows);});
     if(visualPages.length){await lsReadFlyerBatch_({files:visualPages,value:''},visualPages);}
     else{lsFlyerRows=[];document.getElementById('lsOcrRows').innerHTML='';document.getElementById('lsCampaign').value='';document.getElementById('lsValidity').value='';}
@@ -6574,7 +6574,7 @@ function lsDrawFlyerRows_(){
   lsRadioPriceReview_();
 }
 function lsSyncFlyerRowsFromDOM_(){var cards=[].slice.call(document.querySelectorAll('#lsOcrRows .ls-promo'));if(!cards.length)return lsFlyerRows;lsFlyerRows=cards.map(function(c){var i=parseInt(c.getAttribute('data-row'),10),base=lsFlyerRows[i]||{},por=c.querySelector('.ls-por').value.trim(),hasPrice=parseDec(por)>0,obs=c.querySelector('.ls-observacao');return Object.assign({},base,{produto:c.querySelector('.ls-prod').value.trim(),codigo:normalizarCodigo(c.querySelector('.ls-code').value),por:por,precoConfiavel:hasPrice,precoRevisar:!hasPrice,tipo:c.querySelector('.ls-type').value,de:'',qtd:parseInt(c.querySelector('.ls-qtd').value,10)||0,modo:c.querySelector('.ls-modo').value,club:c.querySelector('.ls-club').checked||c.querySelector('.ls-type').value==='CLUB',unidade:c.querySelector('.ls-unit').value,validade:c.querySelector('.ls-validade').value.trim(),pdfMeasureConfirmed:!!(c.querySelector('.ls-pdf-measure')&&c.querySelector('.ls-pdf-measure').checked),observacao:obs?obs.value.trim():base.observacao||'',selecionada:c.querySelector('.ls-ok').checked,narrarDePor:false});});return lsFlyerRows;}
-function lsClearFlyer(){if(lsFlyerBusy){mostrarToast('Aguarde a conclusão da leitura atual.','warn');return;}lsFlyerRows=[];lsPdfReviewReset_();lsFlyerPageFiles_.clear();lsLastPage_=null;lsSpeakIndex=0;document.getElementById('lsOcrRows').innerHTML='';document.getElementById('lsOcrStatus').textContent='Selecione PDF, JPG, PNG ou WebP. Cada página será lida em sequência.';document.getElementById('lsImportBtn').disabled=true;document.getElementById('lsPreviewFlyerBtn').disabled=true;document.getElementById('lsCampaign').value='';lsScriptEdited=false;lsSaveConfig_();var f=document.getElementById('lsFlyerFile');if(f)f.value='';lsRadioPriceReview_();}
+function lsClearFlyer(){if(lsFlyerBusy){mostrarToast('Aguarde a conclusão da leitura atual.','warn');return;}lsPlateLaunchStatus_('');lsFlyerRows=[];lsPdfReviewReset_();lsFlyerPageFiles_.clear();lsLastPage_=null;lsSpeakIndex=0;document.getElementById('lsOcrRows').innerHTML='';document.getElementById('lsOcrStatus').textContent='Selecione PDF, JPG, PNG ou WebP. Cada página será lida em sequência.';document.getElementById('lsImportBtn').disabled=true;document.getElementById('lsPreviewFlyerBtn').disabled=true;document.getElementById('lsCampaign').value='';lsScriptEdited=false;lsSaveConfig_();var f=document.getElementById('lsFlyerFile');if(f)f.value='';lsRadioPriceReview_();}
 // Transferência local para uma guia independente: nunca altera a fila da rádio.
 var LS_PLATE_BATCH_PREFIX_='aura_ls_print_batch_v1:';
 var lsPlateBatch_=null,lsPlateBusy_=false;
@@ -6582,17 +6582,40 @@ function lsPlateToken_(){return new URLSearchParams(location.search).get('lsPlac
 function lsPlateCopyRow_(r,validity){
   return Object.assign(lsPageMeta_(r),{produto:String(r.produto||'').trim(),codigo:String(r.codigo||''),por:String(r.por||''),tipo:r.tipo,modo:r.modo,qtd:r.tipo==='PACK'?Number(r.qtd)||0:0,unidade:r.unidade,club:!!(r.club||r.tipo==='CLUB'),validade:String(r.validade||validity||'').trim(),pdfPackUnit:!!r.pdfPackUnit,pdfMeasurePending:!!r.pdfMeasurePending,observacao:String(r.observacao||''),selected:true});
 }
+// O status fica junto ao botão, inclusive quando a rádio está no modo standalone.
+function lsPlateLaunchStatus_(message,url){
+  var panel=document.getElementById('lsPlateLaunchStatus'),text=document.getElementById('lsPlateLaunchText'),link=document.getElementById('lsPlateLaunchLink');
+  if(panel)panel.hidden=!message;if(text)text.textContent=message||'';
+  if(link){link.hidden=!url;if(url)link.href=url;else link.removeAttribute('href');}
+}
+function lsPlateStoreTransfer_(key,raw){
+  var result={session:false,local:false};
+  [function(){return sessionStorage;},function(){return localStorage;}].forEach(function(getStore){try{var st=getStore(),expired=[];for(var i=0;i<st.length;i++){var k=st.key(i);if(!k||k.indexOf(LS_PLATE_BATCH_PREFIX_)!==0)continue;try{var old=JSON.parse(st.getItem(k)||'null');if(!old||!old.created||Date.now()-old.created>24*3600000)expired.push(k);}catch(e){expired.push(k);}}expired.forEach(function(k){st.removeItem(k);});}catch(e){}});
+  // sessionStorage é copiado na abertura de uma guia com opener; não disputa a cota do cache do banco.
+  try{sessionStorage.setItem(key,raw);result.session=true;}catch(e){console.warn('[Arsenal Placas] Transferência na sessão indisponível:',e.message);}
+  // Redundância para navegadores que não copiam a sessão. Não apagar caches/configurações do AURA.
+  try{localStorage.setItem(key,raw);result.local=true;}catch(e){console.warn('[Arsenal Placas] Armazenamento local indisponível:',e.message);}
+  return result;
+}
 function lsCreateFlyerPlates_(){
-  if(lsFlyerBusy){mostrarToast('Aguarde a conclusão da leitura atual.','warn');return;}
-  var validity=document.getElementById('lsValidity').value.trim(),rows=lsSyncFlyerRowsFromDOM_().filter(function(r){return r.selecionada&&r.produto;}).map(function(r){return lsPlateCopyRow_(r,validity);});
-  if(!rows.length){mostrarToast('Marque ao menos uma oferta importada.','warn');return;}
-  var token=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),key=LS_PLATE_BATCH_PREFIX_+token;
-  try{localStorage.setItem(key,JSON.stringify({version:1,created:Date.now(),rows:rows,clubDefined:!rows.some(function(r){return r.radioPdfPlan;})||lsPdfReviewReady_(),validity:validity}));}
-  catch(e){mostrarToast('Não foi possível transferir o lote: armazenamento do navegador indisponível.','err');return;}
-  var url=new URL(location.href);url.hash='';url.search='';url.searchParams.set('lsPlacas',token);
-  var tab=window.open(url.href,'_blank');if(!tab){try{localStorage.removeItem(key);}catch(e){}mostrarToast('Permita a abertura de novas guias para o Arsenal e tente novamente.','warn');return;}
-  try{tab.opener=null;}catch(e){}
-  mostrarToast('Lote enviado para vinculação em nova guia. A rádio continua no ar.','ok');
+  console.info('[Arsenal Placas v9.02] Criar placas — clique recebido.');
+  lsPlateLaunchStatus_('Preparando as ofertas selecionadas…');
+  if(lsFlyerBusy){lsPlateLaunchStatus_('Aguarde a conclusão da leitura atual e clique novamente.');return;}
+  try{
+    var validity=document.getElementById('lsValidity').value.trim(),rows=lsSyncFlyerRowsFromDOM_().filter(function(r){return r.selecionada&&r.produto;}).map(function(r){return lsPlateCopyRow_(r,validity);});
+    if(!rows.length){lsPlateLaunchStatus_('Marque ao menos uma oferta importada.');return;}
+    var token=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),key=LS_PLATE_BATCH_PREFIX_+token;
+    var raw=JSON.stringify({version:1,created:Date.now(),rows:rows,clubDefined:!rows.some(function(r){return r.radioPdfPlan;})||lsPdfReviewReady_(),validity:validity});
+    var stored=lsPlateStoreTransfer_(key,raw);
+    if(!stored.session&&!stored.local)throw new Error('O navegador recusou os dois armazenamentos. Libere espaço ou permissões de armazenamento do site e tente novamente.');
+    var url=new URL(location.href);url.hash='';url.search='';url.searchParams.set('lsPlacas',token);
+    // Não aguardar nenhuma promessa: a abertura precisa ocorrer no próprio gesto do operador.
+    var tab=null;try{tab=window.open('about:blank','_blank');if(tab){tab.location.replace(url.href);}}catch(openErr){console.warn('[Arsenal Placas] Falha ao abrir guia:',openErr);try{if(tab)tab.close();}catch(e){}tab=null;}
+    if(!tab){lsPlateLaunchStatus_(rows.length+' ofertas preparadas. O navegador não abriu a nova guia. Clique no link abaixo para abrir a vinculação.',url.href);console.warn('[Arsenal Placas] Nova guia não aberta; link de recuperação disponível.');return;}
+    lsPlateLaunchStatus_(rows.length+' ofertas encaminhadas para vinculação. Se a guia não aparecer, abra pelo link abaixo. A fila da rádio foi preservada.',url.href);
+    console.info('[Arsenal Placas] Lote encaminhado:',rows.length,'ofertas; sessão:',stored.session,'local:',stored.local);
+    try{tab.focus();}catch(e){}
+  }catch(e){console.error('[Arsenal Placas] Falha ao criar lote:',e);lsPlateLaunchStatus_('Não foi possível criar as placas: '+String(e&&e.message||e));}
 }
 function lsPlateNameKey_(s){return normalizarTexto(s).replace(/(\d+)\s+(KG|G|GR|ML|LT|L|UN|UND)\b/g,'$1$2');}
 function lsPlateOfficial_(code){
@@ -6613,9 +6636,18 @@ function lsPlateAutoMatch_(r,catalog){
 function lsPlatePersist_(){try{sessionStorage.setItem(LS_PLATE_BATCH_PREFIX_+lsPlateToken_(),JSON.stringify(lsPlateBatch_));}catch(e){}}
 function lsPlateLoad_(){
   var token=lsPlateToken_();if(!/^[a-z0-9-]{5,80}$/i.test(token))return null;
-  var key=LS_PLATE_BATCH_PREFIX_+token,raw=sessionStorage.getItem(key)||localStorage.getItem(key),batch=JSON.parse(raw||'null');
+  var key=LS_PLATE_BATCH_PREFIX_+token,raw=null,batch=null;
+  try{raw=sessionStorage.getItem(key);}catch(e){}
+  if(!raw){try{raw=localStorage.getItem(key);}catch(e){}}
+  if(!raw){ // Recuperação adicional quando o navegador não clonou a sessão da guia de origem.
+    try{if(window.opener&&window.opener.location.origin===location.origin)raw=window.opener.sessionStorage.getItem(key);}catch(e){}
+  }
+  try{batch=JSON.parse(raw||'null');}catch(e){return null;}
   if(!batch||batch.version!==1||!Array.isArray(batch.rows)||!batch.rows.length||Date.now()-batch.created>24*3600000)return null;
-  sessionStorage.setItem(key,JSON.stringify(batch));localStorage.removeItem(key);return batch;
+  // Manter o backup local até expirar, para permitir reabrir pelo link sem perder o lote.
+  try{sessionStorage.setItem(key,JSON.stringify(batch));}catch(e){console.warn('[Arsenal Placas] Lote disponível em memória; sessão não gravada.',e.message);}
+  try{window.opener=null;}catch(e){}
+  return batch;
 }
 function lsPlatePrice_(raw){var s=String(raw||'').trim().replace(/^R\$\s*/i,'');if(!lsOfferPriceOK_({por:s}))return '';return Number(s.indexOf(',')>=0?s.replace(/\./g,'').replace(',','.'):s).toFixed(2).replace('.',',');}
 function lsPlatePackUnit_(u){return ({UND:'UN',UN:'UN',CADA:'CADA',KG:'KG',LT:'L',PCT:'PCT',CX:'CX'})[u]||'';}
@@ -7332,9 +7364,9 @@ function lsSpeechChunks_(text,voice,greetingSet){
 async function lsSpeakUtterance_(text,isGreeting){
   if(!window.speechSynthesis)return false;
   var currentJob=lsAudioJobToken,voice=lsSelectedVoice_();
-  if(!voice){console.warn('[Líder Station v9.01] Nenhuma voz pt-BR disponível.');return false;}
+  if(!voice){console.warn('[Líder Station v9.02] Nenhuma voz pt-BR disponível.');return false;}
   var greetingSet=lsGreetingSpeechSet_(voice),chunks=lsSpeechChunks_(text,voice,greetingSet);
-  console.info('[Líder Station v9.01] Voz fixada para a chamada:',voice.name,'·',chunks.length,'trechos');
+  console.info('[Líder Station v9.02] Voz fixada para a chamada:',voice.name,'·',chunks.length,'trechos');
   for(var i=0;i<chunks.length;i++){
     if(currentJob!==lsAudioJobToken)return false;
     var chunk=chunks[i],isPhone=/\bwhatsapp\b/i.test(chunk);
@@ -7712,7 +7744,7 @@ function lsSwitchPlaylist_(id){
   try{lsLoadYTApi_();if(window.YT&&window.YT.Player)lsCreatePlayer_();}catch(e){lsPlaylistSwitchFailure_('Não foi possível carregar a nova playlist: '+e.message);}
   return true;
 }
-function lsPlaylistSwitchFailure_(message){clearTimeout(lsSwitchTimer_);lsPlayerFault_=true;lsStartupStatus_(message+' Clique em Aplicar playlist para tentar novamente. A fila de ofertas foi preservada.');console.warn('[Líder Station Rádio v9.01]',message);}
+function lsPlaylistSwitchFailure_(message){clearTimeout(lsSwitchTimer_);lsPlayerFault_=true;lsStartupStatus_(message+' Clique em Aplicar playlist para tentar novamente. A fila de ofertas foi preservada.');console.warn('[Líder Station Rádio v9.02]',message);}
 function lsStartSwitchedPlaylist_(){
   if(!lsRadioActive||lsRadioPhase_!=='switching'||!lsPlayerReady_)return;
   try{lsPlayer.setVolume(0);lsBeginTrackWatch_();lsPlayer.loadPlaylist({listType:'playlist',list:lsPlaylistId,index:0});}catch(e){lsPlaylistSwitchFailure_('Falha ao iniciar a nova playlist: '+e.message);}
@@ -7724,7 +7756,7 @@ function lsFinishPlaylistSwitch_(){
   lsTrack_=now;lsEndedTrack_=null;lsRadioPhase_='music';lsPrepareMusicReturn_();lsFinishMusicReturn_();lsBeginTrackWatch_();
   lsStartupStatus_('Nova playlist no ar — próxima página de ofertas após a música.');
   if(lsExtractPlaylist_(document.getElementById('lsPlaylist').value)===lsPlaylistId)lsPlaylistFeedback_('Nova playlist no ar: '+lsPlaylistId,false);lsPlaylistCurrent_();
-  console.info('[Líder Station Rádio v9.01] Playlist aplicada sem reiniciar a fila:',lsPlaylistId);
+  console.info('[Líder Station Rádio v9.02] Playlist aplicada sem reiniciar a fila:',lsPlaylistId);
 }
 function lsApplyQueuedPlaylist_(){var id=lsQueuedPlaylist_;lsQueuedPlaylist_='';return !!(id&&id!==lsPlaylistId&&lsSwitchPlaylist_(id));}
 
@@ -7764,7 +7796,7 @@ function lsClearAdvance_(){clearTimeout(lsAdvanceTimer_);lsAdvanceTimer_=0;}
 function lsResetTracking_(){lsEnteringOffer_=false;lsMusicFadePending_=false;lsClearAdvance_();clearInterval(lsTrackWatch_);clearTimeout(lsStartTimeout_);lsTrackWatch_=lsStartTimeout_=0;lsTrack_=lsEndedTrack_=lsOfferRetryEnded_=null;}
 function lsPauseForVoice_(){clearInterval(lsVolumeTimer);try{lsPlayer.setVolume(0);}catch(e){}try{lsPlayer.pauseVideo();}catch(e){console.warn('[Líder Station Rádio] Pausa:',e);}}
 function lsResumeCurrent_(){if(!lsRadioActive)return;try{lsPlayer.setVolume(0);lsPrepareMusicReturn_();lsPlayer.playVideo();}catch(e){lsRadioFailure_('Não foi possível retomar a playlist: '+e.message);}}
-function lsRadioFailure_(message){lsStopRadio();lsStartupStatus_(message);console.warn('[Líder Station Rádio v9.01]',message);}
+function lsRadioFailure_(message){lsStopRadio();lsStartupStatus_(message);console.warn('[Líder Station Rádio v9.02]',message);}
 function lsStartupDeadline_(message,ms){clearTimeout(lsStartTimeout_);lsStartTimeout_=setTimeout(function(){if(lsStartRequested_||lsRadioPhase_==='arming'){lsPlayerFault_=true;lsRadioFailure_(message);}},ms);}
 function lsOpeningFromPlayer_(){
   if(!lsRadioActive||lsRadioPhase_!=='arming')return;
@@ -7793,7 +7825,7 @@ function lsAdvanceEnded_(ended){
 function lsTransition_(reason,ended){
   if(!lsRadioActive||lsRadioPhase_!=='music')return;
   lsCallCount++;
-  console.info('[Líder Station Rádio v9.01] Transição:',reason,'·',lsCallCount,'música(s)');
+  console.info('[Líder Station Rádio v9.02] Transição:',reason,'·',lsCallCount,'música(s)');
   lsClearAdvance_();lsRadioPhase_='offer';lsPendingAnnouncement=true;lsPauseForVoice_();lsRunAutomaticOffer_(reason,ended).catch(function(e){if(lsRadioActive)lsHoldOffer_(ended,'Falha na chamada: '+e.message);});
 }
 function lsObservePlaying_(){
@@ -7850,7 +7882,7 @@ function lsStartRadio(){
 function lsBeginRadio_(){
   if(!lsStartRequested_||!lsPlayer||!lsPlayerReady_)return;
   lsStartRequested_=false;lsRadioActive=true;lsRadioSpeaking=false;lsRadioPhase_='arming';
-  console.info('[Líder Station Rádio v9.01] Player pronto — iniciando playlist:',lsPlaylistId);
+  console.info('[Líder Station Rádio v9.02] Player pronto — iniciando playlist:',lsPlaylistId);
   lsTryStartupPlay_();
 }
 async function lsRunOpening_(){
@@ -7873,7 +7905,7 @@ function lsHoldOffer_(ended,message){
 async function lsRunAutomaticOffer_(reason,ended){
   if(!lsRadioActive||lsRadioPhase_!=='offer'||lsRadioSpeaking)return;
   if(lsFlyerBusy){lsHoldOffer_(ended,'Leitura de encarte ainda em andamento.');return;}
-  var invalid=lsRadioPriceReview_();if(invalid.length)console.warn('[Líder Station Rádio v9.01] Preços pendentes — fora desta chamada:',invalid.map(function(it){return it.produtoDigitado||it.produto;}));
+  var invalid=lsRadioPriceReview_();if(invalid.length)console.warn('[Líder Station Rádio v9.02] Preços pendentes — fora desta chamada:',invalid.map(function(it){return it.produtoDigitado||it.produto;}));
   var blocks=lsBlocks_(false),pos=lsNextPagePos_(blocks),block=blocks[pos],parts=block?lsBuildBlock_(block,pos===blocks.length-1):null,token=++lsAudioJobToken;
   var input=document.getElementById('lsScript');
   function build(){return parts?lsFullScript_(parts):'Líder Station! A rádio do Boas Compras! '+lsTimePhrase_()+' Líder das ofertas! Líder no ar!';}
@@ -7881,14 +7913,14 @@ async function lsRunAutomaticOffer_(reason,ended){
   var total=block?block.items.length:0;
   document.getElementById('lsNow').textContent=block?'No ar — '+block.label+' · página '+(pos+1)+'/'+blocks.length+' ('+total+' ofertas).':'No ar — identificação da rádio e hora certa.';
   document.getElementById('lsRadioStatus').textContent=(reason==='manual'?'Chamada manual.':reason==='troca de faixa'?'Troca de música detectada.':'A música terminou.')+' Preparando '+(block?block.label+' — '+total+' ofertas':'identificação')+' e hora certa.'+lsRadioPendingSuffix_(invalid);
-  console.info('[Líder Station Rádio v9.01] Início da chamada integral:',total,'ofertas ·',reason);
+  console.info('[Líder Station Rádio v9.02] Início da chamada integral:',total,'ofertas ·',reason);
   var ok=await lsVoiceWithBed_(token,build,false);
   if(token!==lsAudioJobToken||!lsRadioActive)return;
   if(!ok){lsHoldOffer_(ended,'A locução não foi concluída.');return;}
   if(block){lsCommitPage_(block);lsCommitCalls_(parts);lsCommitGreeting_(parts.greeting);}
   lsRadioSpeaking=false;lsPendingAnnouncement=false;lsRadioPhase_='music';lsOfferRetryEnded_=null;
   document.getElementById('lsRadioStatus').textContent='Chamada concluída: '+(block?block.label+' — ':'')+total+' oferta(s). Voltando à playlist. '+(blocks.length?'Próxima página: '+blocks[lsNextPagePos_(blocks)].label+'.':'')+lsRadioPendingSuffix_(invalid);
-  console.info('[Líder Station Rádio v9.01] Chamada concluída:',total,'ofertas.');
+  console.info('[Líder Station Rádio v9.02] Chamada concluída:',total,'ofertas.');
   if(lsApplyQueuedPlaylist_())return;
   if(ended)lsAdvanceEnded_(ended);
   else{lsTrack_=lsReadTrack_()||lsTrack_;lsEndedTrack_=null;lsResumeCurrent_();}
@@ -7913,7 +7945,7 @@ function lsCreatePlayer_(){
   var host=document.getElementById('lsPlayer');host.innerHTML='<div id="lsYoutubePlayer"></div>';
   lsPlayerPlaylistId_=lsPlaylistId;
   lsPlayer=new YT.Player('lsYoutubePlayer',{height:'220',width:'100%',playerVars:{listType:'playlist',list:lsPlaylistId,autoplay:0,playsinline:1,rel:0,loop:1},events:{
-    onReady:function(e){if(e.target!==lsPlayer)return;lsPlayerReady_=true;lsPlayerFault_=false;try{e.target.setLoop(true);}catch(loopErr){}console.info('[Líder Station Rádio v9.01] YouTube onReady');if(lsRadioPhase_==='switching'){lsStartSwitchedPlaylist_();return;}if(lsStartRequested_){lsBeginRadio_();return;}try{e.target.setVolume(lsMusicLevel_());lsCurrentCuedPlaylist_='';document.getElementById('lsRadioStatus').textContent='Player pronto. Clique em Iniciar rádio.';}catch(err){lsPlayerFault_=true;lsRadioFailure_('Falha ao preparar a playlist: '+err.message);}},
+    onReady:function(e){if(e.target!==lsPlayer)return;lsPlayerReady_=true;lsPlayerFault_=false;try{e.target.setLoop(true);}catch(loopErr){}console.info('[Líder Station Rádio v9.02] YouTube onReady');if(lsRadioPhase_==='switching'){lsStartSwitchedPlaylist_();return;}if(lsStartRequested_){lsBeginRadio_();return;}try{e.target.setVolume(lsMusicLevel_());lsCurrentCuedPlaylist_='';document.getElementById('lsRadioStatus').textContent='Player pronto. Clique em Iniciar rádio.';}catch(err){lsPlayerFault_=true;lsRadioFailure_('Falha ao preparar a playlist: '+err.message);}},
     onStateChange:function(e){
       if(e.target!==lsPlayer)return;
       if(e.data===YT.PlayerState.CUED&&!lsRadioActive&&!lsStartRequested_)document.getElementById('lsRadioStatus').textContent='Playlist carregada. Clique em Iniciar rádio para começar.';
@@ -7921,7 +7953,7 @@ function lsCreatePlayer_(){
       if(e.data===YT.PlayerState.PLAYING){lsObservePlaying_();}
       if(e.data===YT.PlayerState.ENDED){lsObserveEnded_();}
     },
-    onAutoplayBlocked:function(e){if(e.target!==lsPlayer)return;if(lsRadioActive&&lsRadioPhase_==='switching'){lsStartupStatus_('O Edge bloqueou a nova playlist. Clique no Play do YouTube ou em Iniciar rádio para liberar, sem repetir a abertura.');return;}if(lsRadioActive&&(lsRadioPhase_==='arming'||(lsRadioPhase_==='music'&&lsMusicFadePending_))){lsStartupStatus_('O Edge bloqueou a reprodução automática. Clique novamente em Iniciar rádio ou no Play do YouTube para liberar.');console.warn('[Líder Station Rádio v9.01] Autoplay bloqueado — aguardando interação.');}},
+    onAutoplayBlocked:function(e){if(e.target!==lsPlayer)return;if(lsRadioActive&&lsRadioPhase_==='switching'){lsStartupStatus_('O Edge bloqueou a nova playlist. Clique no Play do YouTube ou em Iniciar rádio para liberar, sem repetir a abertura.');return;}if(lsRadioActive&&(lsRadioPhase_==='arming'||(lsRadioPhase_==='music'&&lsMusicFadePending_))){lsStartupStatus_('O Edge bloqueou a reprodução automática. Clique novamente em Iniciar rádio ou no Play do YouTube para liberar.');console.warn('[Líder Station Rádio v9.02] Autoplay bloqueado — aguardando interação.');}},
     onError:function(e){if(e.target!==lsPlayer)return;if(lsRadioActive&&lsRadioPhase_==='switching'){lsPlaylistSwitchFailure_('YouTube recusou a nova playlist (código '+e.data+').');return;}lsPlayerFault_=true;lsPlayerReady_=false;lsRadioFailure_('O YouTube não permitiu tocar este vídeo ou playlist (código '+e.data+'). Clique em Iniciar rádio para tentar novamente ou use uma playlist pública com vídeos incorporáveis.');}
   }});
 }
