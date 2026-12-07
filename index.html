@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Arsenal de Ofertas v9.13 — base v9.11; playlists predefinidas + Pop Rock Nacional, sem alterações no motor de rádio -->
+<!-- Arsenal de Ofertas v9.14 — base v9.13; programação neutra automática, motor de rádio preservado -->
 <html lang="pt-BR">
 <head>
 <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -10,7 +10,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arsenal de Ofertas | v9.13</title>
+<title>Arsenal de Ofertas | v9.14</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20width%3D%22128%22%20height%3D%22128%22%20viewBox%3D%220%200%20128%20128%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%0A%20%20%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2226%22%20fill%3D%22%23fc0000%22/%3E%0A%0A%20%20%3C%21--%20etiqueta%20amarela%20cheia%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%2818%2C22%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M8%206h29.5a7%207%200%200%201%204.95%202.05l29%2029a7%207%200%200%201%200%209.9l-24.5%2024.5a7%207%200%200%201-9.9%200l-29-29A7%207%200%200%201%206%2037.5V13a7%207%200%200%201%202-7z%22%0A%20%20%20%20%20%20%20%20%20%20fill%3D%22%23fedb01%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2223%22%20cy%3D%2223%22%20r%3D%225%22%20fill%3D%22%23ffffff%22/%3E%0A%20%20%20%20%3Ctext%20x%3D%2241%22%20y%3D%2252%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2230%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3E%24%3C/text%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3C%21--%20brilhos%20--%3E%0A%20%20%3Cg%20fill%3D%22%23fedb01%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M98%2014%20L101%2021%20L108%2024%20L101%2027%20L98%2034%20L95%2027%20L88%2024%20L95%2021%20Z%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M108%2046%20L110%2051%20L115%2053%20L110%2055%20L108%2060%20L106%2055%20L101%2053%20L106%2051%20Z%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M92%2060%20L93.5%2063.5%20L97%2065%20L93.5%2066.5%20L92%2070%20L90.5%2066.5%20L87%2065%20L90.5%2063.5%20Z%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E%0A">
 <link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap">
@@ -468,7 +468,7 @@ html.ls-plate-batch .wrap{position:absolute!important;left:0!important;top:0;wid
 </style>
 </head>
 <body>
-<script>if(String(location.hash||'').toLowerCase()=='#liderstation'){document.documentElement.classList.add('ls-standalone');document.title='Líder Station | Boas Compras | v9.13';}if(new URLSearchParams(location.search).has('lsPlacas'))document.documentElement.classList.add('ls-plate-batch');</script>
+<script>if(String(location.hash||'').toLowerCase()=='#liderstation'){document.documentElement.classList.add('ls-standalone');document.title='Líder Station | Boas Compras | v9.14';}if(new URLSearchParams(location.search).has('lsPlacas'))document.documentElement.classList.add('ls-plate-batch');</script>
 <div class="wrap">
   <header class="aura-header">
     <div class="aura-header-brand">
@@ -558,15 +558,16 @@ html.ls-plate-batch .wrap{position:absolute!important;left:0!important;top:0;wid
           <p id="lsPdfReviewStatus" class="ls-note" role="status" aria-live="polite"></p>
           <div class="ls-row"><button type="button" class="btn btn-green btn-sm" id="lsPdfPreviewTop" onclick="lsPreviewNext_()" disabled>▶ Ouvir prévia (rádio parada)</button><button type="button" class="btn btn-sm" id="lsPdfSpeakTop" onclick="lsSpeakNext(true)" disabled>▶ Chamar ofertas agora</button><span class="ls-note">A rádio ativa usará as ofertas liberadas no próximo intervalo musical, sem reiniciar.</span></div>
         </div>
-        <div class="ls-box" id="lsCampaignPanel" style="margin:8px 0;padding:12px;border:1px solid var(--bd)"><strong>📁 Campanhas salvas — Líder Station</strong><p class="ls-note">Salve a programação depois de revisar o encarte. Abra novamente sem ler imagens, mesmo em outro computador. A cópia local recupera a última programação deste navegador.</p><div class="ls-field"><label for="lsCampPick">Campanhas na central</label><select id="lsCampPick"><option value="">Escolha a campanha salva</option></select></div><div class="ls-row"><button type="button" class="btn btn-sm" onclick="lsCampList_()">↻ Atualizar lista</button><button type="button" class="btn btn-green btn-sm" onclick="lsCampOpen_()">Abrir campanha</button><button type="button" class="btn btn-sm" onclick="lsCampRestoreLocal_()">Recuperar cópia local</button></div><div class="ls-field"><label for="lsCampName">Nome da campanha</label><input id="lsCampName" maxlength="200" placeholder="Ex.: Arrastão 04 a 06/12"></div><div class="ls-row"><div class="ls-field"><label for="lsCampStart">Início</label><input id="lsCampStart" type="date"></div><div class="ls-field"><label for="lsCampEnd">Fim (inclusive)</label><input id="lsCampEnd" type="date"></div></div><div class="ls-row"><button type="button" class="btn btn-green btn-sm" onclick="lsCampSave_(false)">Salvar campanha na central</button><button type="button" class="btn btn-sm" onclick="lsCampSave_(true)">Salvar como nova</button><button type="button" class="btn btn-sm" onclick="lsCampAdd_()">＋ Adicionar produto</button><button type="button" class="btn btn-sm" onclick="lsCampExport_()">Baixar cópia JSON</button><label class="btn btn-sm" for="lsCampFile">Importar cópia JSON</label><input type="file" id="lsCampFile" accept=".json,application/json" style="display:none" onchange="lsCampImport_(this)"></div><p class="ls-note">Desmarque ofertas para suspendê-las, ou use Remover. Salve novamente após editar. A validade da campanha bloqueia ofertas fora do período, sem bloquear a música.</p><div id="lsCampStatus" class="ls-status" role="status" aria-live="polite">Consulte a central ou recupere a cópia local.</div></div>
+        <div class="ls-box" id="lsCampaignPanel" style="margin:8px 0;padding:12px;border:1px solid var(--bd)"><strong>📁 Campanhas salvas — Líder Station</strong><p class="ls-note">Salve a programação depois de revisar o encarte. Abra novamente sem ler imagens, mesmo em outro computador. A cópia local recupera a última programação deste navegador.</p><div class="ls-field"><label for="lsCampPick">Campanhas na central</label><select id="lsCampPick"><option value="">Escolha a campanha salva</option></select></div><div class="ls-row"><button type="button" class="btn btn-sm" onclick="lsCampList_()">↻ Atualizar lista</button><button type="button" class="btn btn-green btn-sm" onclick="lsCampOpen_()">Abrir campanha</button><button type="button" class="btn btn-sm" onclick="lsCampRestoreLocal_()">Recuperar cópia local</button></div><div class="ls-field"><label for="lsCampName">Nome da campanha</label><input id="lsCampName" maxlength="200" placeholder="Ex.: Arrastão 04 a 06/12"></div><div class="ls-row"><div class="ls-field"><label for="lsCampStart">Início</label><input id="lsCampStart" type="date"></div><div class="ls-field"><label for="lsCampEnd">Fim (inclusive)</label><input id="lsCampEnd" type="date"></div></div><div class="ls-row"><button type="button" class="btn btn-green btn-sm" onclick="lsCampSave_(false)">Salvar campanha na central</button><button type="button" class="btn btn-sm" onclick="lsCampSave_(true)">Salvar como nova</button><button type="button" class="btn btn-sm" onclick="lsCampAdd_()">＋ Adicionar produto</button><button type="button" class="btn btn-sm" onclick="lsCampExport_()">Baixar cópia JSON</button><label class="btn btn-sm" for="lsCampFile">Importar cópia JSON</label><input type="file" id="lsCampFile" accept=".json,application/json" style="display:none" onchange="lsCampImport_(this)"></div><p class="ls-note">Desmarque ofertas para suspendê-las, ou use Remover. Salve novamente após editar. A validade da campanha bloqueia ofertas fora do período e aciona a programação neutra, sem bloquear a música.</p><div id="lsCampStatus" class="ls-status" role="status" aria-live="polite">Consulte a central ou recupere a cópia local.</div></div>
         <div id="lsOcrRows" class="ls-promo-list"></div>
         <div class="ls-row ls-preview-row" style="margin-top:9px"><button class="btn btn-sm" id="lsPreviewFlyerBtn" onclick="lsPreviewNext_()" disabled>▶ Ouvir prévia</button><button type="button" class="btn btn-green btn-sm" id="lsImportBtn" onclick="lsCreateFlyerPlates_()" disabled>＋ Criar placas</button><span class="ls-note">Criar placas abre uma nova guia com as ofertas marcadas, para vincular e imprimir sem alterar a rádio.</span></div><div id="lsPlateLaunchStatus" role="status" aria-live="polite" hidden style="margin-top:8px;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg2);overflow-wrap:anywhere"><div id="lsPlateLaunchText"></div><a id="lsPlateLaunchLink" class="btn btn-sm" style="margin-top:8px" target="_blank" rel="opener" hidden>Abrir guia de vinculação</a></div>
       </div>
       <div class="ls-box">
         <strong>Líder Station no ar</strong>
+        <div class="ls-box" style="margin:8px 0;padding:10px;border:1px solid var(--bd)"><strong id="lsProgramMode">Programação neutra — automática</strong><p class="ls-note" id="lsProgramModeReason" role="status" aria-live="polite">Sem campanha carregada: músicas, hora certa e chamadas institucionais, sem preços de ofertas.</p><p class="ls-note">Ao abrir uma campanha vigente ou importar ofertas revisadas, a rádio utiliza as ofertas liberadas. Ao acabar a validade ou não haver itens liberados, retorna automaticamente à programação neutra.</p></div>
         <div class="ls-field"><label for="lsPlaylistPreset">Playlists da Líder Station</label><select id="lsPlaylistPreset" onchange="lsChoosePlaylistPreset_(this.value)"><option value="PL3-sRm8xAzY_Rr7jgjrVCEy1JnNPuVp0W">R&amp;B</option><option value="PLoZDU1CpacjzY-_7hRpJh6qOKQyxN-fP-" selected>Pagonejo (padrão)</option><option value="PLLFWrh68-XMRGLYQUafmGbi48uT7uOrRU">70&#x27;s</option><option value="PLPhVoQzmOBxMm4SiW97U89C6Dsz1VRQim">80&#x27;s/90&#x27;s</option><option value="PLz8cxnYPx0tkfCi6drRRKALyIl2sJjEwq">2000&#x27;s</option><option value="PLplXQ2cg9B_qrCVd1J_iId5SvP8Kf_BfS">2010–2019</option><option value="PLTRU2u_bXJop_-ypehMMWgKUv1J-edMWI">Semana Farroupilha</option><option value="PLFtsMqiDcqt0v_gcgX01-ipIHU_81rK8G">Carnaval</option><option value="PLR3Vhhv_y4m7bBYUcnwJBLlWAPR2lX-C6">Pop Rock Nacional</option><option value="">Personalizada — informar outro link</option></select><span class="ls-note">Escolha o estilo e clique em Aplicar playlist. A programação em andamento é preservada.</span></div><div class="ls-field"><label for="lsPlaylist">Playlist do YouTube (link ou código)</label><input id="lsPlaylist" value="https://www.youtube.com/playlist?list=PLoZDU1CpacjzY-_7hRpJh6qOKQyxN-fP-" placeholder="https://www.youtube.com/playlist?list=..." autocomplete="off"><div class="ls-row"><button class="btn btn-green btn-sm" type="button" onclick="lsApplyPlaylist_()">▶ Aplicar playlist</button><button class="btn btn-sm" type="button" onclick="lsResetDefaultPlaylist_()">↻ Restaurar playlist padrão</button></div><span class="ls-note">Cole o link da playlist (com list=) ou seu código e clique em Aplicar playlist. Links de vídeos avulsos não são playlists. A troca não reinicia as páginas; se houver locução, aguarda sua conclusão.</span><div id="lsPlaylistFeedback" role="status" aria-live="polite" class="ls-status"></div><div id="lsPlaylistCurrent" class="ls-note"></div></div>
-        <div class="ls-box" style="margin:10px 0;padding:10px"><strong>🎵 Acervo musical local — sem anúncios externos</strong><p class="ls-note">Selecione músicas autorizadas para execução comercial no computador. Os arquivos não são enviados ao servidor e ficam disponíveis nesta guia até recarregar. Uma faixa completa por página de ofertas.</p><div class="ls-field"><label for="lsLocalFiles">Arquivos de áudio (MP3, WAV, M4A, OGG)</label><input type="file" id="lsLocalFiles" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.opus" multiple onchange="lsLoadLocalFiles_(this)"></div><div class="ls-row"><button class="btn btn-green btn-sm" type="button" onclick="lsChooseLocal_()">▶ Usar acervo local</button><button class="btn btn-sm" type="button" onclick="lsChooseYoutube_()">Usar YouTube</button></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="lsLocalReserve" checked style="width:auto;height:auto"> Usar acervo como reserva automática se o YouTube falhar ou parar de avançar por 20 s</label><div id="lsLocalStatus" class="ls-status" role="status" aria-live="polite">Nenhum arquivo selecionado. Fonte: YouTube.</div><p class="ls-note">O player do YouTube não informa se um anúncio está silencioso. A reserva detecta falhas e falta de progresso, não todos os anúncios. Use o acervo local como fonte principal para eliminar anúncios.</p></div>
-        <div class="ls-row"><button class="btn btn-green btn-sm" id="lsStartBtn" onclick="lsStartRadio()">▶ Iniciar rádio</button><button class="btn btn-sm" onclick="lsStopRadio()">■ Parar</button><button class="btn btn-sm" onclick="lsPreviewNext_()">♫ Ouvir prévia</button><button class="btn btn-sm" onclick="lsSpeakNext(true)">▶ Chamar oferta agora</button></div>
+        <div class="ls-box" style="margin:10px 0;padding:10px"><strong>🎵 Acervo musical local — sem anúncios externos</strong><p class="ls-note">Selecione músicas autorizadas para execução comercial no computador. Os arquivos não são enviados ao servidor e ficam disponíveis nesta guia até recarregar. Uma faixa completa por página de ofertas ou chamada neutra.</p><div class="ls-field"><label for="lsLocalFiles">Arquivos de áudio (MP3, WAV, M4A, OGG)</label><input type="file" id="lsLocalFiles" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.opus" multiple onchange="lsLoadLocalFiles_(this)"></div><div class="ls-row"><button class="btn btn-green btn-sm" type="button" onclick="lsChooseLocal_()">▶ Usar acervo local</button><button class="btn btn-sm" type="button" onclick="lsChooseYoutube_()">Usar YouTube</button></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="lsLocalReserve" checked style="width:auto;height:auto"> Usar acervo como reserva automática se o YouTube falhar ou parar de avançar por 20 s</label><div id="lsLocalStatus" class="ls-status" role="status" aria-live="polite">Nenhum arquivo selecionado. Fonte: YouTube.</div><p class="ls-note">O player do YouTube não informa se um anúncio está silencioso. A reserva detecta falhas e falta de progresso, não todos os anúncios. Use o acervo local como fonte principal para eliminar anúncios.</p></div>
+        <div class="ls-row"><button class="btn btn-green btn-sm" id="lsStartBtn" onclick="lsStartRadio()">▶ Iniciar rádio</button><button class="btn btn-sm" onclick="lsStopRadio()">■ Parar</button><button class="btn btn-sm" onclick="lsPreviewNext_()">♫ Ouvir prévia</button><button class="btn btn-sm" onclick="lsSpeakNext(true)" id="lsManualCallBtn">▶ Chamar agora</button></div>
         <div class="ls-box" style="margin:10px 0;padding:10px"><strong>🎧 Monitor interno — áudio ao vivo</strong><p class="ls-note">Compartilhe apenas a aba da rádio com áudio. Se a voz neural não for capturada, teste a tela inteira com áudio do sistema somente no PC dedicado, sem notificações ou outros sons privados. Nenhuma imagem é transmitida. A rádio e o monitor são independentes.</p><div class="ls-row"><button class="btn btn-green btn-sm" type="button" id="lsMonitorStart">Ativar monitoramento</button><button class="btn btn-sm" type="button" id="lsMonitorStop" disabled>Encerrar monitoramento</button><a class="btn btn-sm" href="monitor.html" target="_blank" rel="noopener noreferrer">Abrir página do monitor</a></div><div class="ls-row"><div class="ls-field"><label for="lsMonitorCode">Código temporário (privado)</label><input id="lsMonitorCode" readonly autocomplete="off" placeholder="Gerado após autorizar o áudio"></div><button class="btn btn-sm" type="button" id="lsMonitorCopy" disabled>Copiar link privado</button></div><div class="ls-status" id="lsMonitorStatus" role="status" aria-live="polite">Monitoramento desligado.</div></div>
         <div class="ls-player" id="lsPlayer"><span>Adicione uma playlist e inicie a transmissão</span></div><div class="ls-now" id="lsNow">Aguardando início.</div>
         <div class="ls-row"><div class="ls-field"><label for="lsVoice">Voz neural pt-BR</label><select id="lsVoice"></select><span class="ls-note">Padrão no Microsoft Edge: Antonio Online Natural. Uma prévia da voz pode ser ouvida antes de chamar a oferta.</span></div><div class="ls-field"><label for="lsEvery">Programação fixa</label><select id="lsEvery" disabled><option value="1" selected>1 música + 1 página do encarte</option></select><span class="ls-note">Uma página inteira por intervalo. Ao terminar todas, a fila recomeça.</span></div></div>
@@ -577,7 +578,7 @@ html.ls-plate-batch .wrap{position:absolute!important;left:0!important;top:0;wid
         <div class="ls-row"><button class="btn btn-sm" type="button" onclick="lsLoadDriveJingles_()">↻ Buscar trilhas no Drive</button><span class="ls-note" id="lsJingleStatus">Os MP3 são carregados da pasta configurada no Drive.</span></div>
         <div class="ls-note">A trilha toca em repetição por baixo da voz, da abertura até o encerramento. As frases da rádio, a hora certa e as ofertas continuam sendo narradas. Ao terminar, a trilha desaparece suavemente e a playlist retorna.</div>
         <div class="ls-field"><label style="display:flex;align-items:center;gap:8px"><input id="lsSectorCalls" type="checkbox" checked style="width:auto;height:auto;accent-color:var(--green)" onchange="lsSaveSectorCalls_()"> Chamadas comerciais inteligentes</label><span class="ls-note">Chamadas baseadas nos áudios do Boas Compras, selecionadas pelo horário, dia, setor e calendário (Black Friday 26–27/11/2026, Arrastão na semana da primeira sexta e sábado, Natal 1–25/12 e Ano Novo 26–31/12). Evita repetir frases recentes quando há alternativas. Todas as ofertas com preço válido são narradas ao longo do ciclo, uma página por música.</span></div>
-        <div class="ls-field"><label for="lsPreviewPage">Página para prévia (não altera a fila da rádio)</label><select id="lsPreviewPage" onfocus="lsRefreshPreviewPages_()" onchange="lsScriptEdited=false;document.getElementById('lsScript').value=''"><option value="">Próxima página da fila</option></select><label for="lsScript">Prévia do bloco de ofertas (editável)</label><textarea id="lsScript" class="ls-script" lang="pt-BR" spellcheck="true" placeholder="Leia um encarte ou selecione ofertas já salvas para montar a prévia." oninput="lsScriptEdited=true"></textarea><span class="ls-note">Revise e edite o texto, use “Ouvir prévia” para conferir a locução e “Chamar oferta agora” para transmitir. A rádio anuncia uma página completa por música, em rotação, inclusive ao avançar manualmente. Todas as ofertas válidas entram ao longo do ciclo. Preços pendentes não são anunciados até a correção.</span></div>
+        <div class="ls-field"><label for="lsPreviewPage">Página para prévia (não altera a fila da rádio)</label><select id="lsPreviewPage" onfocus="lsRefreshPreviewPages_()" onchange="lsScriptEdited=false;document.getElementById('lsScript').value=''"><option value="">Próxima página da fila</option></select><label for="lsScript">Prévia do bloco de ofertas (editável)</label><textarea id="lsScript" class="ls-script" lang="pt-BR" spellcheck="true" placeholder="Leia um encarte ou selecione ofertas já salvas para montar a prévia." oninput="lsScriptEdited=true"></textarea><span class="ls-note">Revise e edite o texto, use “Ouvir prévia” para conferir a locução e “Chamar oferta agora” para transmitir. A rádio anuncia uma página completa por música, em rotação, inclusive ao avançar manualmente. Todas as ofertas válidas entram ao longo do ciclo. Sem ofertas liberadas, a prévia e as chamadas usam a programação neutra. Preços pendentes não são anunciados até a correção.</span></div>
         <div class="ls-box" style="margin:10px 0;padding:10px" id="lsPreviewExport"><strong>Prévia para aprovação da gestão</strong><p class="ls-note">Grava a voz Microsoft Antônio e a trilha selecionada, em tempo real, com a rádio parada. No Edge/Windows, selecione a tela inteira e marque compartilhar áudio do sistema. Feche outras fontes de som e silencie notificações. Apenas o áudio é salvo localmente; nenhuma imagem ou áudio é enviado ao servidor.</p><div class="ls-row"><button type="button" class="btn btn-green btn-sm" id="lsRecordPreviewBtn" onclick="lsRecordPreview_()">⏺ Gravar prévia para baixar</button><button type="button" class="btn btn-sm" id="lsCancelPreviewRecordBtn" onclick="lsCancelPreviewRecording_()" disabled>Cancelar gravação</button></div><details id="lsLibraryPanel" style="margin-top:12px;padding:10px;border:1px solid var(--bd);border-radius:8px" open><summary style="cursor:pointer;font-weight:700">🎙 Biblioteca de chamadas e saudações — ouvir e baixar</summary>
 <p class="ls-note">Ouça qualquer chamada, inclusive Black Friday, Arrastão, Natal e Ano Novo fora da vigência, e todas as saudações de manhã, tarde e noite (abertura e retorno à música). Não precisa importar encarte. A prévia não altera a programação, o calendário, o intervalo das saudações nem o histórico da rádio.</p>
 <div class="ls-field"><label for="lsLibraryChoice">Selecione uma chamada, saudação ou grupo</label><select id="lsLibraryChoice" onchange="lsLibraryRender_()"></select></div>
@@ -591,7 +592,7 @@ html.ls-plate-batch .wrap{position:absolute!important;left:0!important;top:0;wid
         <div id="lsPricePending" role="status" aria-live="polite" hidden style="margin-top:8px;padding:10px;border:1px solid #d99a29;border-radius:8px;color:var(--tx);background:var(--bg2);font-size:12px;overflow-wrap:anywhere"></div>
       </div>
     </div>
-    <div class="ls-box" style="margin-top:12px"><div class="ls-row"><strong style="flex:0 0 auto">Ofertas disponíveis para a rádio</strong><button class="btn btn-sm" style="flex:0 0 auto" onclick="lsRenderQueue()">Atualizar lista</button></div><div id="lsQueue" class="ls-promo-list"></div><p class="ls-note">Placas antigas ou avulsas sem identificação de página formam um bloco separado. Para recuperar as páginas originais, importe novamente as imagens.</p></div>
+    <div class="ls-box" style="margin-top:12px"><div class="ls-row"><strong style="flex:0 0 auto">Ofertas disponíveis para a rádio</strong><button class="btn btn-sm" style="flex:0 0 auto" onclick="lsRenderQueue()">Atualizar lista</button></div><label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="lsUseSavedPlates" style="width:auto;height:auto" onchange="lsScriptEdited=false;lsRadioPriceReview_()"> Usar placas avulsas como programação (somente com início e fim informados acima)</label><div id="lsQueue" class="ls-promo-list"></div><p class="ls-note">Por segurança, placas salvas não entram automaticamente na rádio. Selecione somente placas vigentes e informe o período nos campos Início e Fim da campanha. Uma leitura ou campanha aberta tem prioridade. Placas avulsas sem página formam um bloco separado.</p></div>
   </section>
 
   <div class="cfg" id="cfg">
@@ -1047,7 +1048,7 @@ var TEMAS_PLACA={
 // confirmado para o código na AURA; sem setor confirmado, usa Padrão.
 // O usuário pode trocar manualmente no seletor a qualquer momento.
 // ============================================================
-var AURA_ARSENAL_BUILD='v9.13-arsenal-lider-station-acervo-local';
+var AURA_ARSENAL_BUILD='v9.14-arsenal-lider-station-acervo-local';
 var temaAutomaticoAtual='padrao';
 
 function lsUltimaSextaDeNovembro_(ano){
@@ -4472,7 +4473,7 @@ function abrirAssistenteImpressao_(imagens,layoutInicial){
     document.body.style.overflow='hidden';
     var close=modal.querySelector('.classic-print-close');if(close)close.focus({preventScroll:true});
     return true;
-  }catch(e){fecharAssistenteImpressao_();console.error('[Arsenal Impressão v9.13]',e);mostrarToast('Não consegui abrir o assistente: '+(e.message||e),'err');return false;}
+  }catch(e){fecharAssistenteImpressao_();console.error('[Arsenal Impressão v9.14]',e);mostrarToast('Não consegui abrir o assistente: '+(e.message||e),'err');return false;}
 }
 function fecharAssistenteImpressao_(){
   var modal=document.getElementById('classicPrintModal');
@@ -6061,7 +6062,7 @@ document.addEventListener('click',function(e){
 // ============================================================
 // LÍDER STATION — leitura revisável de encartes e rádio interna
 // ============================================================
-console.info('[Líder Station] v9.13 — versão carregada');
+console.info('[Líder Station] v9.14 — versão carregada');
 var lsFlyerRows=[];
 var lsFlyerPageFiles_=new Map();
 // Somente relatórios de planejamento com tabela identificável entram no parser direto.
@@ -6669,7 +6670,7 @@ async function lsPlateStoreTransfer_(key,raw){
 }
 async function lsCreateFlyerPlates_(){
   if(lsPlateLaunchBusy_)return;
-  console.info('[Arsenal Placas v9.13] Criar placas — clique recebido.');lsPlateLaunchStatus_('Preparando as ofertas selecionadas…');
+  console.info('[Arsenal Placas v9.14] Criar placas — clique recebido.');lsPlateLaunchStatus_('Preparando as ofertas selecionadas…');
   if(lsFlyerBusy){lsPlateLaunchStatus_('Aguarde a conclusão da leitura atual e clique novamente.');return;}
   var tab=null;
   try{
@@ -6686,7 +6687,7 @@ async function lsCreateFlyerPlates_(){
     if(stored==='IndexedDB')lsPlateCleanDb_().catch(function(e){console.warn('[Arsenal Placas] Limpeza de lotes:',e.message);});
     if(tab&&!tab.closed){try{tab.location.replace(url.href);tab.focus();}catch(e){console.warn('[Arsenal Placas] Navegação da guia:',e.message);try{tab.close();}catch(ignore){}tab=null;}}
     lsPlateLaunchStatus_(rows.length+' ofertas '+(tab&&!tab.closed?'encaminhadas':'preparadas')+' via '+stored+'. '+(tab&&!tab.closed?'Se necessário, reabra pelo link abaixo.':'Abra a vinculação pelo link abaixo.')+' A fila da rádio foi preservada.',url.href);
-    console.info('[Arsenal Placas v9.13] Lote encaminhado:',rows.length,'ofertas; armazenamento:',stored);
+    console.info('[Arsenal Placas v9.14] Lote encaminhado:',rows.length,'ofertas; armazenamento:',stored);
   }catch(e){if(tab)try{tab.close();}catch(ignore){}console.error('[Arsenal Placas] Falha ao criar lote:',e);lsPlateLaunchStatus_('Não foi possível criar as placas: '+String(e&&e.message||e));}
   finally{lsPlateLaunchBusy_=false;}
 }
@@ -6770,7 +6771,7 @@ async function lsPlateLoad_(){
   if(chosen.source!=='IndexedDB'){try{await lsPlateStoreTransfer_(key,JSON.stringify(batch));}catch(e){console.warn('[Arsenal Placas] Lote disponível apenas em memória:',e.message);}}
   lsPlateCleanLegacy_();lsPlateCleanDb_().catch(function(){});
   try{window.opener=null;}catch(e){}
-  console.info('[Arsenal Placas v9.13] Lote recuperado:',chosen.source);return batch;
+  console.info('[Arsenal Placas v9.14] Lote recuperado:',chosen.source);return batch;
 }
 function lsPlatePrice_(raw){var s=String(raw||'').trim().replace(/^R\$\s*/i,'');if(!lsOfferPriceOK_({por:s}))return '';return Number(s.indexOf(',')>=0?s.replace(/\./g,'').replace(',','.'):s).toFixed(2).replace('.',',');}
 function lsPlatePackUnit_(u){return ({UND:'UN',UN:'UN',CADA:'CADA',KG:'KG',LT:'L',PCT:'PCT',CX:'CX'})[u]||'';}
@@ -6886,7 +6887,7 @@ async function lsPlateGenerate_(){
     if(ticket)window.AuraLoader.done('Promoções salvas; placas prontas',true);
     lsPlateSavedImages_=images.slice();if(reopen)reopen.hidden=false;
     status.textContent=records.length+' placa(s) salvas na lista de promoções do Arsenal, incluindo os vínculos Unir. Confira a prévia antes de imprimir.';
-    console.info('[Arsenal Placas v9.13] Lote salvo:',result.saved.length,'placas; atualizadas:',result.saved.filter(function(x){return x.updated;}).length);
+    console.info('[Arsenal Placas v9.14] Lote salvo:',result.saved.length,'placas; atualizadas:',result.saved.filter(function(x){return x.updated;}).length);
     if(!abrirAssistenteImpressao_(images,'full'))status.textContent=records.length+' placas salvas. A prévia não abriu; clique em Reabrir impressão do lote salvo ou abra a lista de promoções.';
   }catch(e){if(ticket)window.AuraLoader.fail('Não foi possível concluir o lote.');status.textContent='Erro: '+e.message+'. Nenhuma impressão iniciada; confira a lista de promoções e tente novamente.';}
   finally{lsPlateBusy_=false;host.inert=false;controls.inert=false;lsPlateUpdate_();}
@@ -7150,7 +7151,7 @@ function lsRadioPriceReview_(invalid){
     if(pdfPreview)pdfPreview.disabled=pdfRows.length===pending;
     if(pdfSpeak)pdfSpeak.disabled=pdfRows.length===pending;
   }
-  lsRefreshPreviewPages_();
+  var blocks=lsBlocks_(false);lsRefreshPreviewPages_(blocks);lsProgramModePaint_(blocks,invalid);
   return invalid;
 }
 function lsRadioPendingSuffix_(invalid){return invalid.length?' '+invalid.length+' oferta(s) com preço, pack ou condição Club do PDF pendente não anunciada(s); confira o aviso abaixo.':'';}
@@ -7429,24 +7430,63 @@ function lsBuildBlock_(block,isLast){
   return {opening:'Líder Station! A rádio do Boas Compras, o líder das ofertas!',body:lines.join('\n'),closing:(greet&&greet.position==='music'?greet.text:'Líder das ofertas! Líder no ar!'),greeting:greet,callIds:calls.map(function(x){return x.id;})};
 }
 function lsFullScript_(parts){return [parts.opening,lsTimePhrase_(),parts.body,parts.closing].join('\n');}
+// Programação neutra: usa o mesmo relógio, histórico e motor de locução, sem consumir páginas.
+function lsNeutralReason_(invalid){
+  if(lsFlyerBusy||lsCampLoading_)return 'Leitura ou recuperação em andamento; ofertas aguardam liberação.';
+  if(!lsCampDateOK_())return 'Campanha fora da vigência; ofertas suspensas.';
+  if(invalid&&invalid.length)return 'Nenhuma oferta liberada; revise os preços e condições pendentes.';
+  if(lsFlyerRows.length)return 'Nenhum item liberado ou selecionado na campanha atual.';
+  return 'Sem campanha carregada ou placas avulsas liberadas.';
+}
+function lsProgramModePaint_(blocks,invalid){
+  var neutral=!blocks.length,el=document.getElementById('lsProgramMode'),why=document.getElementById('lsProgramModeReason'),btn=document.getElementById('lsManualCallBtn');
+  if(el)el.textContent=neutral?'Programação neutra — automática':'Programação de ofertas — ativa';
+  if(why)why.textContent=neutral?lsNeutralReason_(invalid)+' Músicas, chamadas e hora certa, sem preços de ofertas.':blocks.length+' página(s) com ofertas liberadas. Uma música por página.';
+  if(btn)btn.textContent=neutral?'▶ Chamar agora (institucional)':'▶ Chamar oferta agora';
+}
+function lsBuildNeutral_(date){
+  var c=lsCommercialClock_(date),el=document.getElementById('lsSectorCalls'),pool=[];
+  if(!el||el.checked){
+    pool=lsSectorCallPool_(c,[],false).concat(lsCampaignCalls_(c,false).filter(function(x){return x.sector==='natal'||x.sector==='ano-novo';}));
+  }
+  // Somente mensagens sem encarte ou preço presumido; campanhas de desconto ficam fora deste modo.
+  pool.push({id:'neutral-club',score:48,text:'Você já conhece o Club Boas Compras? Conheça nosso aplicativo e acompanhe as novidades do supermercado!'});
+  pool.push({id:'neutral-institucional',score:32,text:'Obrigado por escolher o Boas Compras! É um prazer ter você aqui com a gente!'});
+  var services=lsBpfServices_(lsServicosSemEndereco_((document.getElementById('lsServices').value||'').trim()));
+  if(services)pool.push({id:'neutral-servicos',score:52,text:lsPhoneCadence_(services)});
+  var history=lsCallHistory_();
+  function recent(id){for(var i=history.length-1;i>=0;i--)if(history[i].indexOf(id)>=0)return history.length-i;return 99;}
+  pool.sort(function(a,b){return recent(b.id)-recent(a.id)||b.score-a.score||a.id.localeCompare(b.id);});
+  var call=pool[0],greet=lsPickShortGreeting_(date),lines=[];
+  // As saudações de abertura das ofertas podem mencionar destaques; não reutilizá-las aqui.
+  if(greet&&greet.position==='open'){
+    var texts={manha:'Muito bom dia! É um prazer receber você por aqui!',tarde:'Boa tarde! Que bom ter você aqui no Boas Compras!',noite:'Boa noite! Obrigado pela sua companhia!'};
+    greet=Object.assign({},greet,{text:texts[greet.period]});lines.push(greet.text);
+  }
+  lines.push(lsCommercialSegue_(call,false));
+  return {opening:'Líder Station! A rádio do Boas Compras, o líder das ofertas!',body:lines.join('\n'),closing:greet&&greet.position==='music'?greet.text:'E agora, mais música na Líder Station!',greeting:greet,callIds:[call.id]};
+}
 
 var LS_PROMO_META_KEY='boas_compras_lider_station_promo_meta_v1';
 function lsPromoMeta_(){try{return JSON.parse(localStorage.getItem(LS_PROMO_META_KEY)||'{}');}catch(e){return {};}}
 function lsStorePromoMeta_(id,meta){try{var all=lsPromoMeta_();all[String(id)]=Object.assign(all[String(id)]||{},meta||{});localStorage.setItem(LS_PROMO_META_KEY,JSON.stringify(all));}catch(e){}}
 function lsMergeMeta_(it){var meta=lsPromoMeta_()[String(it.id)]||{};return Object.assign({},it,meta);}
-function lsRenderQueue(){var el=document.getElementById('lsQueue');if(!el)return;var list=encartesCache||[];if(!list.length){el.innerHTML='<div class="ls-note">Ainda não há placas salvas. Importe um encarte e clique em Criar placas para abrir a vinculação e impressão em nova guia.</div>';return;}el.innerHTML=list.map(function(raw,i){var it=lsMergeMeta_(raw),price=it.precoPromocional||it.por||'';return '<label class="ls-promo" style="grid-template-columns:24px minmax(120px,2fr) minmax(80px,1fr) minmax(80px,1fr)"><input type="checkbox" class="ls-queue-check" value="'+lsEscape_(it.id)+'" checked><span>'+lsEscape_(it.produto||'Produto')+'</span><span>R$ '+lsEscape_(price)+'</span><span>'+lsEscape_(lsPageLabel_(it))+'</span></label>';}).join('');lsRefreshPreviewPages_();}
+function lsRenderQueue(){var el=document.getElementById('lsQueue');if(!el)return;var selected=new Set([].slice.call(el.querySelectorAll('.ls-queue-check:checked')).map(function(x){return x.value;}));var list=encartesCache||[];if(!list.length){el.innerHTML='<div class="ls-note">Ainda não há placas salvas. Importe um encarte e clique em Criar placas para abrir a vinculação e impressão em nova guia.</div>';return;}el.innerHTML=list.map(function(raw,i){var it=lsMergeMeta_(raw),price=it.precoPromocional||it.por||'';return '<label class="ls-promo" style="grid-template-columns:24px minmax(120px,2fr) minmax(80px,1fr) minmax(80px,1fr)"><input type="checkbox" class="ls-queue-check" value="'+lsEscape_(it.id)+'" '+(selected.has(String(it.id))?'checked':'')+'><span>'+lsEscape_(it.produto||'Produto')+'</span><span>R$ '+lsEscape_(price)+'</span><span>'+lsEscape_(lsPageLabel_(it))+'</span></label>';}).join('');lsRefreshPreviewPages_();}
 function lsSelectedOffers_(includeMissing){
-  if(lsCampEl_('lsCampStart')&&lsCampExpiredNotice_())return [];
-  if(document.querySelector('#lsOcrRows .ls-promo')){
+  if(lsFlyerBusy||lsCampLoading_)return [];
+  if(!lsCampDateOK_()){lsCampExpiredNotice_();return [];}
+  if(lsFlyerRows.length||document.querySelector('#lsOcrRows .ls-promo')){
     var drafts=lsSyncFlyerRowsFromDOM_().filter(function(r){return r.selecionada&&r.produto&&(includeMissing||(lsOfferPriceOK_(r)&&lsOfferPackOK_(r)&&lsPdfRowReady_(r)));});
     return drafts.map(function(r,i){return Object.assign(lsPageMeta_(r),{radioPdfPending:!lsPdfRowReady_(r)||!lsOfferPackOK_(r),id:'ls-flyer-preview-'+i,codigo:r.codigo,produto:r.produto,produtoDigitado:r.produto,por:r.por,precoPromocional:r.por,de:'',unidade:r.unidade,tipoPromocao:r.tipo==='PACK'?'PACK':'UNITARIA',radioTipoPromocao:r.tipo,radioClub:r.club,radioNarrarDePor:false,packQtd:r.qtd,packTipo:r.modo,validade:r.validade,origem:'previsualizacao-local'});});
   }
+  var use=document.getElementById('lsUseSavedPlates');
+  if(!use||!use.checked||!lsCampEl_('lsCampStart').value||!lsCampEl_('lsCampEnd').value)return [];
   var ids=[].slice.call(document.querySelectorAll('.ls-queue-check:checked')).map(function(x){return x.value;});
   return (encartesCache||[]).filter(function(it){return ids.indexOf(String(it.id))>=0;}).map(lsMergeMeta_).filter(function(it){return includeMissing||(lsOfferPriceOK_(it)&&lsOfferPackOK_(it));});
 }
 // Atualiza o aviso sem interromper a locução nem alterar as seleções do operador.
 ['input','change'].forEach(function(eventName){document.addEventListener(eventName,function(e){
-  var target=e.target;if(!target)return;var direct=lsFlyerRows.some(function(r){return r.radioPdfPlan;});
+  var target=e.target;if(!target)return;if(target.id==='lsCampStart'||target.id==='lsCampEnd'){lsScriptEdited=false;lsRadioPriceReview_();return;}var direct=lsFlyerRows.some(function(r){return r.radioPdfPlan;});
   if(direct&&target.id==='lsValidity'){lsScriptEdited=false;lsRadioPriceReview_();return;}
   if(target.closest&&target.closest('#lsOcrRows .ls-promo, #lsQueue .ls-promo')){if(direct){lsScriptEdited=false;if(target.matches('.ls-prod')){var confirmMeasure=target.closest('.ls-promo').querySelector('.ls-pdf-measure');if(confirmMeasure)confirmMeasure.checked=false;}}lsRadioPriceReview_();}
 });});
@@ -7550,16 +7590,16 @@ function lsSpeechChunks_(text,voice,greetingSet){
 async function lsSpeakUtterance_(text,isGreeting){
   if(!window.speechSynthesis)return false;
   var currentJob=lsAudioJobToken,voice=lsSelectedVoice_();
-  if(!voice){console.warn('[Líder Station v9.13] Nenhuma voz pt-BR disponível.');return false;}
+  if(!voice){console.warn('[Líder Station v9.14] Nenhuma voz pt-BR disponível.');return false;}
   var greetingSet=lsGreetingSpeechSet_(voice),chunks=lsSpeechChunks_(lsBpfGuardText_(text),voice,greetingSet);
-  console.info('[Líder Station v9.13] Voz fixada para a chamada:',voice.name,'·',chunks.length,'trechos');
+  console.info('[Líder Station v9.14] Voz fixada para a chamada:',voice.name,'·',chunks.length,'trechos');
   for(var i=0;i<chunks.length;i++){
     if(currentJob!==lsAudioJobToken)return false;
     var chunk=chunks[i],isPhone=/\bwhatsapp\b/i.test(chunk);
     var greeting=!isPhone&&(isGreeting===true||greetingSet.has(chunk));
     var opts={voice:voice,rate:isPhone?0.98:greeting?1.17:1.15,pitch:greeting?1.06:1.02};
-    if(lsRadioActive&&lsRadioPhase_==='offer')document.getElementById('lsRadioStatus').textContent='Locução da página em andamento — trecho '+(i+1)+' de '+chunks.length+'. Playlist pausada.';
-    var ok=await lsSpeakSingle_(chunk,opts);if(!ok&&lsRadioActive&&currentJob===lsAudioJobToken){console.warn('[Líder Station Rádio v9.13] Repetindo somente o trecho interrompido.');await new Promise(function(r){setTimeout(r,800);});if(currentJob!==lsAudioJobToken)return false;ok=await lsSpeakSingle_(chunk,opts);}if(!ok){if(currentJob===lsAudioJobToken)console.warn('[Líder Station Rádio] Falha na locução, trecho '+(i+1)+'/'+chunks.length);return false;}
+    if(lsRadioActive&&lsRadioPhase_==='offer')document.getElementById('lsRadioStatus').textContent=(document.getElementById('lsProgramMode').textContent.indexOf('neutra')>=0?'Chamada institucional em andamento — trecho ':'Locução da página em andamento — trecho ')+(i+1)+' de '+chunks.length+'. Playlist pausada.';
+    var ok=await lsSpeakSingle_(chunk,opts);if(!ok&&lsRadioActive&&currentJob===lsAudioJobToken){console.warn('[Líder Station Rádio v9.14] Repetindo somente o trecho interrompido.');await new Promise(function(r){setTimeout(r,800);});if(currentJob!==lsAudioJobToken)return false;ok=await lsSpeakSingle_(chunk,opts);}if(!ok){if(currentJob===lsAudioJobToken)console.warn('[Líder Station Rádio] Falha na locução, trecho '+(i+1)+'/'+chunks.length);return false;}
     // Única pausa explícita: pagamento/B-P-F antes do contato, sem interromper a trilha.
     if(/\bB\s*-\s*P\s*-\s*F\b[.!?]*$/i.test(chunk)&&/^tele[\s-]*entrega\b/i.test(chunks[i+1]||'')){
       if(currentJob!==lsAudioJobToken)return false;
@@ -7660,11 +7700,8 @@ async function lsPreviewNext_(recordSession){
   var blocks=lsBlocks_(false),input=document.getElementById('lsScript'),custom=lsScriptEdited&&!invalid.length,script='',status=document.getElementById('lsRadioStatus');
   if(!window.speechSynthesis){status.textContent='Abra a Líder Station no Microsoft Edge para ouvir a prévia com a voz padrão.';return;}
   if(!blocks.length){
-    var rows=lsSyncFlyerRowsFromDOM_().filter(function(r){return r.selecionada&&r.produto;}),typed=(input.value||'').trim();
-    if(invalid.length){document.getElementById('lsNow').textContent='Prévia aguardando preços revisados.';status.textContent='Nenhuma oferta está liberada. Confira os valores, quantidades de pack e a escolha Club do PDF para ouvir as ofertas.';return;}
-    if(recordSession&&!(custom&&typed)){status.textContent='Selecione ofertas com preço válido ou edite o texto antes de gravar.';return false;}
-    script=custom&&typed?typed:'Líder Station! A rádio do Boas Compras! '+lsTimePhrase_()+' Teste de locução. Selecione uma oferta e informe o preço promocional para ouvir a chamada completa. Líder das ofertas! Líder no ar!';
-    document.getElementById('lsNow').textContent='Prévia de teste da voz.';
+    script=lsFullScript_(lsBuildNeutral_());input.value=script;lsScriptEdited=false;
+    document.getElementById('lsNow').textContent='Prévia local — programação neutra.';
   }else{
     var choice=document.getElementById('lsPreviewPage').value,pos=blocks.findIndex(function(b){return b.key===choice;});if(pos<0)pos=lsNextPagePos_(blocks);
     var block=blocks[pos],parts=lsBuildBlock_(block,pos===blocks.length-1,true);
@@ -7938,7 +7975,7 @@ function lsActivateLocal_(opening,reason){
   clearTimeout(lsSwitchTimer_);clearTimeout(lsPlaylistPrepareTimer_);lsResetTracking_();lsPauseForVoice_();lsDestroyPlaylistPlayer_();
   lsPreferLocal_=true;lsQueuedLocal_=false;lsQueuedPlaylist_='';lsProgressWatch_=null;lsPlayer=lsMakeLocalPlayer_(lsLocalFiles_.slice());lsPlayerReady_=true;lsPlayerPlaylistId_='local';lsCurrentCuedPlaylist_='local';lsStartRequested_=false;lsRadioActive=true;lsRadioPhase_=opening?'arming':'music';
   lsLocalStatus_('Fonte ativa: acervo local — '+lsLocalFiles_.length+' músicas. '+(reason||''));lsPlaylistFeedback_('YouTube em espera; acervo local ativo.',false);lsStartupStatus_('Iniciando acervo local, sem anúncios externos.');
-  console.info('[Líder Station Rádio v9.13] Acervo local ativado:',reason||'operador');
+  console.info('[Líder Station Rádio v9.14] Acervo local ativado:',reason||'operador');
   lsPrepareMusicReturn_();lsBeginTrackWatch_();lsPlayer.playVideo();return true;
 }
 function lsChooseLocal_(){
@@ -7957,7 +7994,7 @@ function lsWatchMusicProgress_(state){
   if(!lsRadioActive||lsRadioPhase_!=='music'||lsRadioSpeaking||lsIsLocal_()){lsProgressWatch_=null;return;}
   var track=lsReadTrack_(),now=Date.now(),old=lsProgressWatch_;
   if(!old||((old.track||track)&&!lsSameTrack_(old.track,track))||(state===1&&track&&track.time>old.time+.1)){lsProgressWatch_={track:track,time:track?track.time:0,at:now};return;}
-  if(now-old.at>=20000){lsProgressWatch_.at=now;if(!lsTryLocalReserve_('YouTube sem progresso por 20 segundos.',false))console.warn('[Líder Station Rádio v9.13] Sem progresso musical detectável; acervo de reserva não disponível.');}
+  if(now-old.at>=20000){lsProgressWatch_.at=now;if(!lsTryLocalReserve_('YouTube sem progresso por 20 segundos.',false))console.warn('[Líder Station Rádio v9.14] Sem progresso musical detectável; acervo de reserva não disponível.');}
 }
 function lsDestroyPlaylistPlayer_(){var old=lsPlayer;lsPlayer=null;lsPlayerReady_=false;lsCurrentCuedPlaylist_='';lsPlayerPlaylistId_='';lsPlayerFault_=false;if(old&&old.destroy)try{old.destroy();}catch(e){console.warn('[Líder Station Rádio] Descartar player:',e);}}
 function lsApplyPlaylist_(){
@@ -7984,7 +8021,7 @@ function lsSwitchPlaylist_(id){
   try{lsLoadYTApi_();if(window.YT&&window.YT.Player)lsCreatePlayer_();}catch(e){lsPlaylistSwitchFailure_('Não foi possível carregar a nova playlist: '+e.message);}
   return true;
 }
-function lsPlaylistSwitchFailure_(message){clearTimeout(lsSwitchTimer_);lsPlayerFault_=true;lsStartupStatus_(message+' Clique em Aplicar playlist para tentar novamente. A fila de ofertas foi preservada.');console.warn('[Líder Station Rádio v9.13]',message);}
+function lsPlaylistSwitchFailure_(message){clearTimeout(lsSwitchTimer_);lsPlayerFault_=true;lsStartupStatus_(message+' Clique em Aplicar playlist para tentar novamente. A fila de ofertas foi preservada.');console.warn('[Líder Station Rádio v9.14]',message);}
 function lsStartSwitchedPlaylist_(){
   if(!lsRadioActive||lsRadioPhase_!=='switching'||!lsPlayerReady_)return;
   try{lsPlayer.setVolume(0);lsBeginTrackWatch_();lsPlayer.loadPlaylist({listType:'playlist',list:lsPlaylistId,index:0});}catch(e){lsPlaylistSwitchFailure_('Falha ao iniciar a nova playlist: '+e.message);}
@@ -7996,7 +8033,7 @@ function lsFinishPlaylistSwitch_(){
   lsTrack_=now;lsEndedTrack_=null;lsRadioPhase_='music';lsPrepareMusicReturn_();lsFinishMusicReturn_();lsBeginTrackWatch_();
   lsStartupStatus_('Nova playlist no ar — próxima página de ofertas após a música.');
   if(lsExtractPlaylist_(document.getElementById('lsPlaylist').value)===lsPlaylistId)lsPlaylistFeedback_('Nova playlist no ar: '+lsPlaylistLabel_(lsPlaylistId),false);lsPlaylistCurrent_();
-  console.info('[Líder Station Rádio v9.13] Playlist aplicada sem reiniciar a fila:',lsPlaylistId);
+  console.info('[Líder Station Rádio v9.14] Playlist aplicada sem reiniciar a fila:',lsPlaylistId);
 }
 function lsApplyQueuedPlaylist_(){if(lsQueuedLocal_){lsQueuedLocal_=false;return lsActivateLocal_(false,'Troca após locução.');}var id=lsQueuedPlaylist_;lsQueuedPlaylist_='';return !!(id&&(id!==lsPlaylistId||lsIsLocal_())&&lsSwitchPlaylist_(id));}
 
@@ -8027,7 +8064,7 @@ function lsVideoRecoveryHold_(r,message){
   clearTimeout(lsVideoRecoveryTimer_);lsVideoRecoveryTimer_=0;clearTimeout(lsStartTimeout_);clearTimeout(lsSwitchTimer_);lsClearAdvance_();
   if(lsTryLocalReserve_(message,r.phase==='arming'))return;
   r.waiting=false;r.held=true;lsRadioPhase_='music-error';lsPlayerFault_=true;lsPauseForVoice_();lsStopBed_();
-  lsStartupStatus_(message+' Clique em Iniciar rádio ou aplique outra playlist. A próxima página de ofertas foi preservada.');console.warn('[Líder Station Rádio v9.13] Recuperação pausada:',message);
+  lsStartupStatus_(message+' Clique em Iniciar rádio ou aplique outra playlist. A próxima página de ofertas foi preservada.');console.warn('[Líder Station Rádio v9.14] Recuperação pausada:',message);
 }
 function lsVideoRecoveryNext_(r){
   if(!lsRadioActive||lsVideoRecovery_!==r||r.held)return;
@@ -8043,7 +8080,7 @@ function lsVideoRecoveryNext_(r){
   lsVideoRecoveryTimer_=setTimeout(function(){
     if(!lsRadioActive||lsVideoRecovery_!==r||r.held)return;
     r.waiting=true;lsVideoRecoveryTimer_=setTimeout(function(){if(lsVideoRecovery_===r&&r.waiting)lsVideoRecoveryNext_(r);},15000);
-    try{if(target>=0&&lsPlayer.playVideoAt)lsPlayer.playVideoAt(target);else lsPlayer.nextVideo();}catch(e){console.warn('[Líder Station Rádio v9.13] Avanço falhou:',e.message);lsVideoRecoveryNext_(r);}
+    try{if(target>=0&&lsPlayer.playVideoAt)lsPlayer.playVideoAt(target);else lsPlayer.nextVideo();}catch(e){console.warn('[Líder Station Rádio v9.14] Avanço falhou:',e.message);lsVideoRecoveryNext_(r);}
   },200);
   lsBeginTrackWatch_();
 }
@@ -8053,9 +8090,9 @@ function lsVideoError_(code){
   if(r){if(r.held||!r.waiting)return true;r.code=code;lsVideoRecoveryNext_(r);return true;}
   var track=lsReadTrack_(),idx=track?track.index:-1;
   r={code:code,phase:phase==='arming'?'arming':phase==='switching'?'switching':'music',index:idx,visited:Object.create(null),attempts:0,waiting:false,held:false,failed:track};if(idx>=0)r.visited[idx]=true;lsVideoRecovery_=r;
-  console.warn('[Líder Station Rádio v9.13] Vídeo recusado:',code,'faixa:',idx,'fase:',phase);
+  console.warn('[Líder Station Rádio v9.14] Vídeo recusado:',code,'faixa:',idx,'fase:',phase);
   clearTimeout(lsStartTimeout_);clearTimeout(lsSwitchTimer_);lsClearAdvance_();
-  if(lsRadioSpeaking||phase==='opening'||phase==='offer'||phase==='offer-error'){console.info('[Líder Station Rádio v9.13] Avanço aguardará a conclusão da locução.');return true;}
+  if(lsRadioSpeaking||phase==='opening'||phase==='offer'||phase==='offer-error'){console.info('[Líder Station Rádio v9.14] Avanço aguardará a conclusão da locução.');return true;}
   lsVideoRecoveryNext_(r);return true;
 }
 function lsResumeAfterVideoError_(){var r=lsVideoRecovery_;if(!r)return false;r.phase='music';lsVideoRecoveryNext_(r);return true;}
@@ -8065,7 +8102,7 @@ function lsObserveRecoveryPlaying_(){
   if(r.target>=0&&now.index>=0&&now.index!==r.target)return;
   if(r.target<0&&r.failed&&lsSameTrack_(r.failed,now))return;
   var phase=r.phase;lsClearVideoRecovery_();lsPlayerFault_=false;lsRadioPhase_=phase;lsTrack_=now;lsEndedTrack_=null;
-  console.info('[Líder Station Rádio v9.13] Reprodução recuperada na faixa',now.index,'sem avançar as ofertas.');
+  console.info('[Líder Station Rádio v9.14] Reprodução recuperada na faixa',now.index,'sem avançar as ofertas.');
   if(phase==='arming'){lsOpeningFromPlayer_();return;}if(phase==='switching'){lsFinishPlaylistSwitch_();return;}
   lsFinishMusicReturn_();lsStartupStatus_('Rádio recuperada — próxima página após a música.');lsBeginTrackWatch_();
 }
@@ -8093,7 +8130,7 @@ function lsClearAdvance_(){clearTimeout(lsAdvanceTimer_);lsAdvanceTimer_=0;}
 function lsResetTracking_(){lsClearVideoRecovery_();lsEnteringOffer_=false;lsMusicFadePending_=false;lsClearAdvance_();clearInterval(lsTrackWatch_);clearTimeout(lsStartTimeout_);lsTrackWatch_=lsStartTimeout_=0;lsTrack_=lsEndedTrack_=lsOfferRetryEnded_=null;}
 function lsPauseForVoice_(){clearInterval(lsVolumeTimer);try{lsPlayer.setVolume(0);}catch(e){}try{lsPlayer.pauseVideo();}catch(e){console.warn('[Líder Station Rádio] Pausa:',e);}}
 function lsResumeCurrent_(){if(!lsRadioActive)return;try{lsPlayer.setVolume(0);lsPrepareMusicReturn_();lsPlayer.playVideo();}catch(e){lsRadioFailure_('Não foi possível retomar a playlist: '+e.message);}}
-function lsRadioFailure_(message){if(lsTryLocalReserve_(message,lsRadioPhase_==='arming'))return;lsStopRadio();lsStartupStatus_(message);console.warn('[Líder Station Rádio v9.13]',message);}
+function lsRadioFailure_(message){if(lsTryLocalReserve_(message,lsRadioPhase_==='arming'))return;lsStopRadio();lsStartupStatus_(message);console.warn('[Líder Station Rádio v9.14]',message);}
 function lsStartupDeadline_(message,ms){clearTimeout(lsStartTimeout_);lsStartTimeout_=setTimeout(function(){if(lsStartRequested_||lsRadioPhase_==='arming'){lsPlayerFault_=true;lsRadioFailure_(message);}},ms);}
 function lsOpeningFromPlayer_(){
   if(!lsRadioActive||lsRadioPhase_!=='arming')return;
@@ -8122,7 +8159,7 @@ function lsAdvanceEnded_(ended){
 function lsTransition_(reason,ended){
   if(!lsRadioActive||lsRadioPhase_!=='music')return;
   lsCallCount++;
-  console.info('[Líder Station Rádio v9.13] Transição:',reason,'·',lsCallCount,'música(s)');
+  console.info('[Líder Station Rádio v9.14] Transição:',reason,'·',lsCallCount,'música(s)');
   lsClearAdvance_();lsRadioPhase_='offer';lsPendingAnnouncement=true;lsPauseForVoice_();lsRunAutomaticOffer_(reason,ended).catch(function(e){if(lsRadioActive)lsHoldOffer_(ended,'Falha na chamada: '+e.message);});
 }
 function lsObservePlaying_(){
@@ -8184,7 +8221,7 @@ function lsStartRadio(){
 function lsBeginRadio_(){
   if(!lsStartRequested_||!lsPlayer||!lsPlayerReady_)return;
   lsStartRequested_=false;lsRadioActive=true;lsRadioSpeaking=false;lsRadioPhase_='arming';
-  console.info('[Líder Station Rádio v9.13] Player pronto — iniciando playlist:',lsPlaylistId);
+  console.info('[Líder Station Rádio v9.14] Player pronto — iniciando playlist:',lsPlaylistId);
   lsTryStartupPlay_();
 }
 async function lsRunOpening_(){
@@ -8206,23 +8243,22 @@ function lsHoldOffer_(ended,message){
 }
 async function lsRunAutomaticOffer_(reason,ended){
   if(!lsRadioActive||lsRadioPhase_!=='offer'||lsRadioSpeaking)return;
-  if(lsFlyerBusy){lsHoldOffer_(ended,'Leitura de encarte ainda em andamento.');return;}
-  var invalid=lsRadioPriceReview_();if(invalid.length)console.warn('[Líder Station Rádio v9.13] Preços pendentes — fora desta chamada:',invalid.map(function(it){return it.produtoDigitado||it.produto;}));
-  var blocks=lsBlocks_(false),pos=lsNextPagePos_(blocks),block=blocks[pos],parts=block?lsBuildBlock_(block,pos===blocks.length-1):null,token=++lsAudioJobToken;
+  var invalid=lsRadioPriceReview_();if(invalid.length)console.warn('[Líder Station Rádio v9.14] Preços pendentes — fora desta chamada:',invalid.map(function(it){return it.produtoDigitado||it.produto;}));
+  var blocks=lsBlocks_(false),pos=lsNextPagePos_(blocks),block=blocks[pos],parts=block?lsBuildBlock_(block,pos===blocks.length-1):lsBuildNeutral_(),token=++lsAudioJobToken;
   var input=document.getElementById('lsScript');
-  function build(){return parts?lsFullScript_(parts):'Líder Station! A rádio do Boas Compras! '+lsTimePhrase_()+' Líder das ofertas! Líder no ar!';}
+  function build(){return lsFullScript_(parts);}
   input.value=build();lsScriptEdited=false;lsRadioSpeaking=true;
   var total=block?block.items.length:0;
-  document.getElementById('lsNow').textContent=block?'No ar — '+block.label+' · página '+(pos+1)+'/'+blocks.length+' ('+total+' ofertas).':'No ar — identificação da rádio e hora certa.';
-  document.getElementById('lsRadioStatus').textContent=(reason==='manual'?'Chamada manual.':reason==='troca de faixa'?'Troca de música detectada.':'A música terminou.')+' Preparando '+(block?block.label+' — '+total+' ofertas':'identificação')+' e hora certa.'+lsRadioPendingSuffix_(invalid);
-  console.info('[Líder Station Rádio v9.13] Início da chamada integral:',total,'ofertas ·',reason);
+  document.getElementById('lsNow').textContent=block?'No ar — '+block.label+' · página '+(pos+1)+'/'+blocks.length+' ('+total+' ofertas).':'No ar — programação neutra: chamada institucional.';
+  document.getElementById('lsRadioStatus').textContent=(reason==='manual'?'Chamada manual.':reason==='troca de faixa'?'Troca de música detectada.':'A música terminou.')+' Preparando '+(block?block.label+' — '+total+' ofertas':'chamada institucional neutra')+' e hora certa.'+lsRadioPendingSuffix_(invalid);
+  console.info('[Líder Station Rádio v9.14] '+(block?'Início da chamada integral:':'Programação neutra — chamada:'),block?total+' ofertas':parts.callIds.join(', '),'·',reason);
   var ok=await lsVoiceWithBed_(token,build,false);
   if(token!==lsAudioJobToken||!lsRadioActive)return;
-  if(!ok){lsRadioSpeaking=false;lsPendingAnnouncement=false;lsRadioPhase_='music';lsOfferRetryEnded_=null;console.warn('[Líder Station Rádio v9.13] Locução não concluída após nova tentativa; página preservada para o próximo intervalo.');lsStartupStatus_('Locução incompleta. Retomando música; esta página será repetida no próximo intervalo.');if(lsApplyQueuedPlaylist_())return;if(lsResumeAfterVideoError_())return;if(ended)lsAdvanceEnded_(ended);else{lsTrack_=lsReadTrack_()||lsTrack_;lsEndedTrack_=null;lsResumeCurrent_();}return;}
-  if(block){lsCommitPage_(block);lsCommitCalls_(parts);lsCommitGreeting_(parts.greeting);}
+  if(!ok){lsRadioSpeaking=false;lsPendingAnnouncement=false;lsRadioPhase_='music';lsOfferRetryEnded_=null;console.warn('[Líder Station Rádio v9.14] '+(block?'Locução não concluída após nova tentativa; página preservada para o próximo intervalo.':'Chamada neutra não concluída após nova tentativa; retomando música.'));lsStartupStatus_(block?'Locução incompleta. Retomando música; esta página será repetida no próximo intervalo.':'Chamada institucional incompleta. Retomando música, sem consumir a rotação de chamadas.');if(lsApplyQueuedPlaylist_())return;if(lsResumeAfterVideoError_())return;if(ended)lsAdvanceEnded_(ended);else{lsTrack_=lsReadTrack_()||lsTrack_;lsEndedTrack_=null;lsResumeCurrent_();}return;}
+  if(block)lsCommitPage_(block);lsCommitCalls_(parts);lsCommitGreeting_(parts.greeting);
   lsRadioSpeaking=false;lsPendingAnnouncement=false;lsRadioPhase_='music';lsOfferRetryEnded_=null;
-  document.getElementById('lsRadioStatus').textContent='Chamada concluída: '+(block?block.label+' — ':'')+total+' oferta(s). Voltando à playlist. '+(blocks.length?'Próxima página: '+blocks[lsNextPagePos_(blocks)].label+'.':'')+lsRadioPendingSuffix_(invalid);
-  console.info('[Líder Station Rádio v9.13] Chamada concluída:',total,'ofertas.');
+  document.getElementById('lsRadioStatus').textContent=(block?'Chamada concluída: '+block.label+' — '+total+' oferta(s). Voltando à playlist. Próxima página: '+blocks[lsNextPagePos_(blocks)].label+'.':'Chamada institucional concluída. Programação neutra — voltando à música.')+lsRadioPendingSuffix_(invalid);
+  console.info('[Líder Station Rádio v9.14] '+(block?'Chamada concluída:':'Chamada institucional concluída:'),block?total+' ofertas.':parts.callIds.join(', '));
   if(lsApplyQueuedPlaylist_())return;
   if(lsResumeAfterVideoError_())return;
   if(ended)lsAdvanceEnded_(ended);
@@ -8234,7 +8270,7 @@ async function lsSpeakNext(force){
   if(lsAudioBusy_()){mostrarToast('Já existe uma locução ou abertura em andamento.','warn');return;}
   if(lsRadioActive){var ended=lsRadioPhase_==='offer-error'?lsOfferRetryEnded_:lsEndedTrack_;lsClearAdvance_();lsRadioPhase_='offer';lsPendingAnnouncement=true;lsEnteringOffer_=!ended&&lsPlayer&&lsPlayer.getPlayerState&&lsPlayer.getPlayerState()===1;if(!lsEnteringOffer_)lsPauseForVoice_();return lsRunAutomaticOffer_('manual',ended);}
   var invalid=lsRadioPriceReview_();
-  var blocks=lsBlocks_(false);if(!blocks.length){document.getElementById('lsNow').textContent='Selecione ofertas para a rádio.';return;}
+  var blocks=lsBlocks_(false);if(!blocks.length)return lsPreviewNext_();
   var pos=lsNextPagePos_(blocks),block=blocks[pos],parts=lsBuildBlock_(block,pos===blocks.length-1);
   var input=document.getElementById('lsScript'),custom=lsScriptEdited&&!invalid.length,script=custom?input.value.trim():lsFullScript_(parts);if(!custom)input.value=script;
   var status=document.getElementById('lsRadioStatus');if(!window.speechSynthesis){status.textContent='Abra a Líder Station no Microsoft Edge para ouvir a prévia com a voz padrão.';return;}
@@ -8249,7 +8285,7 @@ function lsCreatePlayer_(){
   var host=document.getElementById('lsPlayer');host.innerHTML='<div id="lsYoutubePlayer"></div>';
   lsPlayerPlaylistId_=lsPlaylistId;
   lsPlayer=new YT.Player('lsYoutubePlayer',{height:'220',width:'100%',playerVars:{listType:'playlist',list:lsPlaylistId,autoplay:0,playsinline:1,rel:0,loop:1},events:{
-    onReady:function(e){if(e.target!==lsPlayer)return;lsPlayerReady_=true;lsPlayerFault_=false;try{e.target.setLoop(true);}catch(loopErr){}console.info('[Líder Station Rádio v9.13] YouTube onReady');if(lsRadioPhase_==='switching'){lsStartSwitchedPlaylist_();return;}if(lsStartRequested_){lsBeginRadio_();return;}try{e.target.setVolume(lsMusicLevel_());lsCurrentCuedPlaylist_='';document.getElementById('lsRadioStatus').textContent='Player pronto. Clique em Iniciar rádio.';}catch(err){lsPlayerFault_=true;lsRadioFailure_('Falha ao preparar a playlist: '+err.message);}},
+    onReady:function(e){if(e.target!==lsPlayer)return;lsPlayerReady_=true;lsPlayerFault_=false;try{e.target.setLoop(true);}catch(loopErr){}console.info('[Líder Station Rádio v9.14] YouTube onReady');if(lsRadioPhase_==='switching'){lsStartSwitchedPlaylist_();return;}if(lsStartRequested_){lsBeginRadio_();return;}try{e.target.setVolume(lsMusicLevel_());lsCurrentCuedPlaylist_='';document.getElementById('lsRadioStatus').textContent='Player pronto. Clique em Iniciar rádio.';}catch(err){lsPlayerFault_=true;lsRadioFailure_('Falha ao preparar a playlist: '+err.message);}},
     onStateChange:function(e){
       if(e.target!==lsPlayer)return;
       if(e.data===YT.PlayerState.CUED&&!lsRadioActive&&!lsStartRequested_)document.getElementById('lsRadioStatus').textContent='Playlist carregada. Clique em Iniciar rádio para começar.';
@@ -8257,7 +8293,7 @@ function lsCreatePlayer_(){
       if(e.data===YT.PlayerState.PLAYING){lsObservePlaying_();}
       if(e.data===YT.PlayerState.ENDED){lsObserveEnded_();}
     },
-    onAutoplayBlocked:function(e){if(e.target!==lsPlayer)return;if(lsRadioActive&&lsRadioPhase_==='recovering'){lsStartupStatus_('O Edge bloqueou a retomada. Clique em Iniciar rádio para liberar a próxima faixa.');return;}if(lsRadioActive&&lsRadioPhase_==='switching'){lsStartupStatus_('O Edge bloqueou a nova playlist. Clique no Play do YouTube ou em Iniciar rádio para liberar, sem repetir a abertura.');return;}if(lsRadioActive&&(lsRadioPhase_==='arming'||(lsRadioPhase_==='music'&&lsMusicFadePending_))){lsStartupStatus_('O Edge bloqueou a reprodução automática. Clique novamente em Iniciar rádio ou no Play do YouTube para liberar.');console.warn('[Líder Station Rádio v9.13] Autoplay bloqueado — aguardando interação.');}},
+    onAutoplayBlocked:function(e){if(e.target!==lsPlayer)return;if(lsRadioActive&&lsRadioPhase_==='recovering'){lsStartupStatus_('O Edge bloqueou a retomada. Clique em Iniciar rádio para liberar a próxima faixa.');return;}if(lsRadioActive&&lsRadioPhase_==='switching'){lsStartupStatus_('O Edge bloqueou a nova playlist. Clique no Play do YouTube ou em Iniciar rádio para liberar, sem repetir a abertura.');return;}if(lsRadioActive&&(lsRadioPhase_==='arming'||(lsRadioPhase_==='music'&&lsMusicFadePending_))){lsStartupStatus_('O Edge bloqueou a reprodução automática. Clique novamente em Iniciar rádio ou no Play do YouTube para liberar.');console.warn('[Líder Station Rádio v9.14] Autoplay bloqueado — aguardando interação.');}},
     onError:function(e){if(e.target!==lsPlayer)return;if(lsVideoError_(e.data))return;if(lsRadioActive&&lsRadioPhase_==='switching'){lsPlaylistSwitchFailure_('YouTube recusou a nova playlist (código '+e.data+').');return;}lsPlayerFault_=true;lsPlayerReady_=false;lsRadioFailure_('O YouTube não permitiu tocar este vídeo ou playlist (código '+e.data+'). Clique em Iniciar rádio para tentar novamente ou use uma playlist pública com vídeos incorporáveis.');}
   }});
 }
@@ -8280,9 +8316,9 @@ function lsCampDb_(){if(!lsCampDbPromise_)lsCampDbPromise_=new Promise(function(
 async function lsCampLocal_(key,value){var db=await lsCampDb_();return new Promise(function(resolve,reject){var tx=db.transaction('campaigns',value===undefined?'readonly':'readwrite'),st=tx.objectStore('campaigns'),r=value===undefined?st.get(key):st.put(value,key);tx.oncomplete=function(){resolve(r.result);};tx.onerror=tx.onabort=function(){reject(tx.error||r.error||new Error('IndexedDB indisponível'));};});}
 async function lsCampCheckpoint_(){if(lsCampLoading_||!lsCampEl_('lsCampName')||!lsFlyerRows.length)return false;var c=lsCampSnapshot_();try{await lsCampLocal_('active',c);if(c.id)await lsCampLocal_('saved:'+c.id,c);return true;}catch(e){lsCampStatus_('Não foi possível gravar a cópia local: '+e.message+'. Salve na central quando houver conexão.');return false;}}
 function lsCampSchedule_(){if(lsCampLoading_||lsFlyerBusy)return;lsCampEditVersion_++;clearTimeout(lsCampTimer_);lsCampTimer_=setTimeout(lsCampCheckpoint_,350);}
-function lsCampResetIdentity_(){lsCampId_='';lsCampRev_='';lsCampEl_('lsCampName').value='';lsCampEl_('lsCampStart').value='';lsCampEl_('lsCampEnd').value='';lsCampEl_('lsCampPick').value='';lsCampRestore_=false;clearTimeout(lsCampTimer_);}
+function lsCampResetIdentity_(){var manual=document.getElementById('lsUseSavedPlates');if(manual)manual.checked=false;lsCampId_='';lsCampRev_='';lsCampEl_('lsCampName').value='';lsCampEl_('lsCampStart').value='';lsCampEl_('lsCampEnd').value='';lsCampEl_('lsCampPick').value='';lsCampRestore_=false;clearTimeout(lsCampTimer_);}
 function lsCampGuard_(){if(lsFlyerBusy||lsCampBusy_||lsCampLoading_||lsRadioActive||lsStartRequested_||lsAudioBusy_()){mostrarToast('Pare a rádio e aguarde a leitura/gravação antes de trocar a campanha.','warn');return false;}return true;}
-function lsCampApply_(c,local){if(!c||!Array.isArray(c.rows)||!c.rows.length)throw new Error('Campanha sem produtos.');lsCampLoading_=true;clearTimeout(lsCampTimer_);try{lsCampId_=c.id||'';lsCampRev_=c.rev||'';lsFlyerRows=c.rows.map(lsCampCleanRow_);lsFlyerPageFiles_.clear();lsPdfClubChosen_=!!c.pdfClubChosen;lsCampEl_('lsCampName').value=c.nome||'';lsCampEl_('lsCampStart').value=c.inicio||'';lsCampEl_('lsCampEnd').value=c.fim||'';lsCampEl_('lsCampaign').value=c.campanha||c.nome||'';lsCampEl_('lsValidity').value=c.validade||'';lsSpeakIndex=local?Number(c.speakIndex)||0:0;lsLastPage_=local?c.lastPage||null:null;lsCampRestore_=local;lsScriptEdited=false;lsCampEl_('lsScript').value='';lsDrawFlyerRows_();lsCampEl_('lsImportBtn').disabled=false;lsCampEl_('lsPreviewFlyerBtn').disabled=false;lsCampEl_('lsOcrStatus').textContent='Campanha recuperada: '+lsFlyerRows.length+' itens. Nenhuma leitura pelo Gemini.';lsCampStatus_((local?'Cópia local recuperada':'Campanha da central carregada')+' — '+lsFlyerRows.length+' itens. Revise validade e seleção antes de iniciar.');}finally{lsCampLoading_=false;}lsCampCheckpoint_();}
+function lsCampApply_(c,local){if(!c||!Array.isArray(c.rows)||!c.rows.length)throw new Error('Campanha sem produtos.');lsCampLoading_=true;clearTimeout(lsCampTimer_);try{var manual=document.getElementById('lsUseSavedPlates');if(manual)manual.checked=false;lsCampId_=c.id||'';lsCampRev_=c.rev||'';lsFlyerRows=c.rows.map(lsCampCleanRow_);lsFlyerPageFiles_.clear();lsPdfClubChosen_=!!c.pdfClubChosen;lsCampEl_('lsCampName').value=c.nome||'';lsCampEl_('lsCampStart').value=c.inicio||'';lsCampEl_('lsCampEnd').value=c.fim||'';lsCampEl_('lsCampaign').value=c.campanha||c.nome||'';lsCampEl_('lsValidity').value=c.validade||'';lsSpeakIndex=local?Number(c.speakIndex)||0:0;lsLastPage_=local?c.lastPage||null:null;lsCampRestore_=local;lsScriptEdited=false;lsCampEl_('lsScript').value='';lsDrawFlyerRows_();lsCampEl_('lsImportBtn').disabled=false;lsCampEl_('lsPreviewFlyerBtn').disabled=false;lsCampEl_('lsOcrStatus').textContent='Campanha recuperada: '+lsFlyerRows.length+' itens. Nenhuma leitura pelo Gemini.';lsCampStatus_((local?'Cópia local recuperada':'Campanha da central carregada')+' — '+lsFlyerRows.length+' itens. Revise validade e seleção antes de iniciar.');}finally{lsCampLoading_=false;}lsRadioPriceReview_();lsCampCheckpoint_();}
 async function lsCampRestoreLocal_(){if(!lsCampGuard_())return;try{var c=await lsCampLocal_('active');if(!c||!c.rows.length)throw new Error('Nenhuma cópia local disponível.');if(lsFlyerRows.length&&!confirm('Substituir a leitura atual pela cópia local?'))return;lsCampApply_(c,true);}catch(e){lsCampStatus_(e.message);}}
 async function lsCampList_(){var r=await _gasGetJsonp('lsListCampaigns','',20000);if(!r||!r.ok){lsCampStatus_('Central indisponível: '+(r&&r.erro||'sem resposta')+'. Use Recuperar cópia local.');return;}var el=lsCampEl_('lsCampPick'),current=el.value;el.innerHTML='<option value="">Escolha a campanha salva</option>';r.campanhas.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.nome+' | '+c.inicio+' a '+c.fim+' | '+c.count+' itens';el.appendChild(o);});el.value=lsCampId_||current;lsCampStatus_(r.campanhas.length+' campanha(s) na central.');}
 async function lsCampOpen_(){if(!lsCampGuard_())return;var id=lsCampEl_('lsCampPick').value;if(!id){lsCampStatus_('Escolha uma campanha.');return;}if(lsFlyerRows.length&&!confirm('Substituir a programação atual? Salve as alterações antes de trocar.'))return;lsCampBusy_=true;lsCampStatus_('Carregando a programação textual da central…');try{var r=await _gasGetJsonp('lsGetCampaign','&id='+encodeURIComponent(id),30000);if(!r||!r.ok)throw new Error(r&&r.erro||'Central indisponível.');lsCampApply_(r.campanha,false);}catch(e){var reason=String(e&&e.message||e||'Falha desconhecida');console.warn('[Líder Station Campanhas] Falha ao abrir campanha:',reason);lsCampStatus_('Não foi possível abrir a campanha da central: '+reason);try{var cached=await lsCampLocal_('saved:'+id);if(cached&&confirm('Não foi possível abrir a campanha da central: '+reason+'\n\nAbrir a cópia local desta campanha?')){lsCampApply_(cached,true);lsCampStatus_('Cópia local recuperada. Motivo da falha na central: '+reason);return;}}catch(localError){console.warn('[Líder Station Campanhas] Falha na cópia local:',localError);}lsCampStatus_('Não foi possível abrir a campanha da central: '+reason+' Use a cópia local, se disponível.');}finally{lsCampBusy_=false;}}
@@ -8304,7 +8340,7 @@ async function lsBpfChange_(el){if(lsBpfBusy_)return;var wanted=el.checked;lsBpf
 function lsCampExport_(){var c=lsCampSnapshot_();if(!c.rows.length){lsCampStatus_('Nenhuma programação para exportar.');return;}var u=URL.createObjectURL(new Blob([JSON.stringify(c,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='Lider_Station_'+(c.nome||'campanha').replace(/[^a-zA-Z0-9À-ÿ_-]+/g,'_')+'.json';a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);}
 async function lsCampImport_(input){var file=input.files&&input.files[0];input.value='';if(!file||!lsCampGuard_())return;try{if(file.size>30*1024*1024)throw new Error('Arquivo acima de 30 MB.');var c=JSON.parse(await file.text());if(!c||!Array.isArray(c.rows)||!c.rows.length||c.rows.length>10000||c.rows.some(function(r){return !r||typeof r!=='object'||typeof r.produto!=='string';}))throw new Error('Cópia de campanha inválida.');if(lsFlyerRows.length&&!confirm('Substituir a programação atual pela cópia?'))return;lsCampApply_(c,true);}catch(e){lsCampStatus_(e.message);}}
 function lsCampStartCursor_(){lsCallCount=0;if(!lsCampRestore_){lsSpeakIndex=0;lsLastPage_=null;}lsCampRestore_=false;lsPendingAnnouncement=false;}
-function lsCampExpiredNotice_(){if(lsFlyerRows.length&&!lsCampDateOK_()){lsCampStatus_('Campanha fora do período informado. Ofertas suspensas; a música pode continuar. Abra uma campanha vigente ou revise as datas.');return true;}return false;}
+function lsCampExpiredNotice_(){if(lsFlyerRows.length&&!lsCampDateOK_()){lsCampStatus_('Campanha fora do período informado. Ofertas suspensas; programação neutra disponível. Abra uma campanha vigente ou revise as datas.');return true;}return false;}
 
 
 // (Removido: cada linha "extra" tinha sua própria busca/sugestões.
@@ -8354,7 +8390,7 @@ document.getElementById('pFotoUrl').addEventListener('keydown',function(e){
   lsRestoreSectorCalls_();
   lsLibraryInit_();
   if(document.documentElement.classList.contains('ls-standalone'))lsLoadDriveJingles_();
-  lsRenderQueue();
+  lsRenderQueue();lsRadioPriceReview_();
   if(lsExtractPlaylist_(document.getElementById('lsPlaylist').value))setTimeout(lsPreparePlaylist_,500);
   if(cfg.id){
     Promise.resolve(syncInicial).then(function(){setTimeout(carregarEncartes,80);})
